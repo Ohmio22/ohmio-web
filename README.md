@@ -33,9 +33,19 @@ completa como copia de seguridad en `ohmio-website-backups/v2-2026-12-20/`.
   - Se pausa fuera de pantalla y con la pestaña oculta. Con «reducir
     movimiento», ahorro de datos, conexión lenta o poca memoria se muestra la
     imagen fija.
-- **Sonido opcional:** botón discreto en la barra; nunca suena solo. El viento
-  se sintetiza con WebAudio. Los graznidos solo sonarán si se añade una
-  grabación (ver «Pendiente»).
+- **Sonido opcional:** botón discreto en la barra; nunca suena solo y no se
+  descarga nada hasta pulsarlo. Todo está hecho con SoundCraft (ArtCraft) por
+  su MCP, con los scripts de `art/sound/`:
+  - fondo «Nocturno de la abadía» (`src/media/sound/ambiente.mp3`, 48 s en
+    bucle sin costura): bordón grave de re en octavas y una voz lenta, sin
+    ruido ni ráfagas (`ambient2.py`);
+  - graznido (`src/media/sound/graznido.mp3`): dos «craa» roncos alineados con
+    el clip `caw`; el pico se abre en las imágenes 12 y 76 (0,52 s y 3,18 s),
+    y `main.js` arranca el sonido en el mismo segundo en que va el vídeo
+    (`caw2.py`).
+  - Para rehacerlos: en el PC, `python ambient2.py` y `python caw2.py`
+    (en `D:\Ohmio\audio\tools`), y aquí
+    `python3 art/sound/master_sounds.py <render> src/media/sound`.
 - **Escenas:** el umbral; *La naturaleza de mi oscuridad* sobre las ruinas con
   luz de luna variable y niebla en capas; *El cuervo* con su obra y las
   plumas; el libro real en 3D, girable, con brillo de luz y botón de Amazon;
@@ -129,8 +139,8 @@ servida por GitHub Pages desde la rama `gh-pages` de este repositorio.
 
 ## Pendiente (material de Rubén)
 
-- Una grabación de graznido de cuervo, propia o de dominio público, para el
-  sonido opcional. Hasta entonces solo suena el viento.
+- Opcional: una grabación real de graznido de cuervo, propia o de dominio
+  público, si se quiere sustituir el graznido sintetizado.
 - Dos a cuatro páginas interiores del libro para el botón «Hojear»
   (`site.config.mjs`, `book.samples`).
 - Poemas en español e inglés, enlaces a redes y correo de contacto.

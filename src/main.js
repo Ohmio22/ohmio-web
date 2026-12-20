@@ -13,43 +13,29 @@ const hero = document.querySelector(".hero");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const rand = (a, b) => a + Math.random() * (b - a);
 
-/* ---------- Sonido ambiente (opcional, nunca automático) ---------- */
+/* ---------- Sonido (opcional, nunca automático) ---------- */
 
+// Todo el sonido está hecho con SoundCraft (ArtCraft), sin ruido sintetizado en el navegador:
+// - ambient: «Nocturno de la abadía», un bordón grave y una voz lenta, en bucle sin costura (0,5 s - 48,5 s);
+// - caw: el graznido, alineado con el clip caw (el segundo 0 del sonido es la primera imagen del clip).
 const sound = (() => {
   const btn = document.querySelector(".sound");
-  let ctx, master, on = false;
+  const urls = btn?.dataset.samples ? JSON.parse(btn.dataset.samples) : {};
+  const LEVEL = { ambient: 0.6, caw: 0.9 };
+  let ctx, master, bed, on = false;
   const samples = {};
 
-  // Viento lejano sintetizado: ruido marrón filtrado con ráfagas lentas.
-  function wind() {
-    const len = ctx.sampleRate * 6;
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < len; i++) {
-      last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
-      d[i] = last * 3.2;
-    }
-    // Funde el final con el principio para que el bucle no se note.
-    const fade = ctx.sampleRate * 0.5;
-    for (let i = 0; i < fade; i++) d[len - fade + i] = d[len - fade + i] * (1 - i / fade) + d[i] * (i / fade);
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.value = 420;
-    bp.Q.value = 0.5;
-    const gust = ctx.createGain();
-    gust.gain.value = 0.55;
-    const lfo = ctx.createOscillator();
-    lfo.frequency.value = 0.07;
-    const depth = ctx.createGain();
-    depth.gain.value = 0.35;
-    lfo.connect(depth).connect(gust.gain);
-    src.connect(bp).connect(gust).connect(master);
-    src.start();
-    lfo.start();
+  function startBed() {
+    if (bed || !on || !samples.ambient) return;
+    bed = ctx.createBufferSource();
+    bed.buffer = samples.ambient;
+    bed.loop = true;
+    bed.loopStart = 0.5;
+    bed.loopEnd = Math.min(48.5, samples.ambient.duration);
+    const g = ctx.createGain();
+    g.gain.value = LEVEL.ambient;
+    bed.connect(g).connect(master);
+    bed.start(0, 0.5);
   }
 
   async function load(name, url) {
@@ -57,6 +43,7 @@ const sound = (() => {
       const res = await fetch(url);
       if (res.ok) samples[name] = await ctx.decodeAudioData(await res.arrayBuffer());
     } catch {}
+    if (name === "ambient") startBed();
   }
 
   async function start() {
@@ -65,13 +52,12 @@ const sound = (() => {
       master = ctx.createGain();
       master.gain.value = 0;
       master.connect(ctx.destination);
-      wind();
-      const s = btn?.dataset.samples;
-      if (s) for (const [n, u] of Object.entries(JSON.parse(s))) load(n, u);
+      for (const [n, u] of Object.entries(urls)) load(n, u);
     }
     await ctx.resume();
+    startBed();
     master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(0.5, ctx.currentTime, 0.8);
+    master.gain.setTargetAtTime(0.8, ctx.currentTime, 0.8);
   }
   function stop() {
     if (!ctx) return;
@@ -85,14 +71,17 @@ const sound = (() => {
     on ? start() : stop();
   });
   return {
-    play(name, gain = 0.8) {
-      if (!on || !ctx || !samples[name]) return;
+    // Suena desde `at` segundos: el momento del clip en que está el vídeo, para que el pico y el sonido coincidan.
+    play(name, at = 0) {
+      if (!on || !ctx || ctx.state !== "running" || !samples[name]) return;
+      const offset = at + (ctx.outputLatency || ctx.baseLatency || 0);
+      if (offset >= samples[name].duration) return;
       const src = ctx.createBufferSource();
       const g = ctx.createGain();
-      g.gain.value = gain;
+      g.gain.value = LEVEL[name] ?? 0.8;
       src.buffer = samples[name];
       src.connect(g).connect(master);
-      src.start();
+      src.start(0, offset);
     },
   };
 })();
@@ -178,7 +167,7 @@ function raven() {
     playing = name;
     last[name] = performance.now() / 1000;
     idleRuns = name === "idle_breath" ? idleRuns + 1 : 0;
-    if (BEHAVIOUR[name]?.sound) setTimeout(() => sound.play(BEHAVIOUR[name].sound), 350);
+    if (BEHAVIOUR[name]?.sound) sound.play(BEHAVIOUR[name].sound, cur.currentTime);
     prepare(choose());
   }
 

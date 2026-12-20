@@ -187,7 +187,7 @@ function header(lang) {
 <header class="bar">
   <a class="mark" href="#${id.home}" aria-label="Ohmio, ${esc(t.nav.home)}">Ohmio</a>
   <div class="bar-tools">
-    <button class="sound" type="button" aria-pressed="false" aria-label="${esc(t.hero.soundOn)}" data-on="${esc(t.hero.soundOn)}" data-off="${esc(t.hero.soundOff)}"><span class="sound-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">${esc(t.hero.sound)}</span></button>
+    <button class="sound" type="button" aria-pressed="false" aria-label="${esc(t.hero.soundOn)}" data-on="${esc(t.hero.soundOn)}" data-off="${esc(t.hero.soundOff)}"${soundSamples(lang)}><span class="sound-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">${esc(t.hero.sound)}</span></button>
     <a class="lang" href="${otherHref}" hreflang="${other}" lang="${other}" data-map='${esc(JSON.stringify(map))}'>${esc(t.otherLabel)}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-open="${esc(t.nav.open)}" data-close="${esc(t.nav.close)}">${esc(t.nav.open)}</button>
   </div>
@@ -307,6 +307,15 @@ function book(lang) {
   </div>
   ${samples.length ? `<dialog class="samples" aria-labelledby="samples-h"><h3 id="samples-h">${esc(t.lookTitle)}</h3><div class="samples-pages">${samples.map((src, i) => `<img src="${b}${src}" alt="${esc(t.lookTitle)} ${i + 1}" loading="lazy">`).join("")}</div><form method="dialog"><button class="btn-quiet">${esc(t.close)}</button></form></dialog>` : ""}
 </section>`;
+}
+
+// Sonido (solo al pulsar «Sonido»): fondo en bucle y graznido alineado con el clip del cuervo.
+// Hechos con SoundCraft (ArtCraft); ver art/sound/. Se versionan por contenido como el CSS.
+function soundSamples(lang) {
+  const files = { ambient: "media/sound/ambiente.mp3", caw: "media/sound/graznido.mp3" };
+  const urls = Object.fromEntries(Object.entries(files).filter(([, f]) => existsSync(`src/${f}`))
+    .map(([n, f]) => [n, `${PAGES[lang].base}assets/${f}?v=${ver(`src/${f}`)}`]));
+  return Object.keys(urls).length ? ` data-samples="${esc(JSON.stringify(urls))}"` : "";
 }
 
 // Edición digital: venta del PDF en Payhip. Solo enlaza al pago oficial; aquí no hay ningún archivo del libro.
