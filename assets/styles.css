@@ -1,0 +1,1393 @@
+/* Ohmio, web oficial. v3: dirección cinematográfica.
+   Una sala oscura: un cuervo vivo, la frase, y cada sección como una obra expuesta.
+   Sin gotas de sangre, sin plumas decorativas: la atmósfera la dan la luz, la composición y el movimiento. */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/eb-garamond-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/eb-garamond-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/eb-garamond-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("fonts/cinzel-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Monsieur La Doulaise";
+  src: url("fonts/monsieur-la-doulaise-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --obsidiana: #09090b;
+  --obsidiana-2: #111013;
+  --marfil: #e4ded2;
+  --oro: #a58a59;
+  --borgona: #681522;
+  --borgona-luz: #8c2433;
+  --ceniza: #858185;
+  --linea: rgba(228, 222, 210, 0.14);
+
+  --head: "Cormorant Garamond", "Cormorant", Garamond, serif;
+  --verso: "Cormorant Garamond", "Cormorant", Garamond, serif;
+  --texto: "EB Garamond", Garamond, Georgia, serif;
+  --nav: "Cinzel", "Trajan Pro", Georgia, serif;
+  --firma: "Monsieur La Doulaise", "Snell Roundhand", cursive;
+
+  --fs-small: 0.9rem;
+  --fs-body: clamp(1.06rem, 0.98rem + 0.3vw, 1.2rem);
+  --fs-lead: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+  --fs-verso: clamp(1.4rem, 1.1rem + 1.2vw, 2.05rem);
+  --fs-h2: clamp(2.1rem, 1.5rem + 2.2vw, 3.3rem);
+  --fs-quote: clamp(1.55rem, 0.9rem + 1.9vw, 2.75rem);
+
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --sec-y: clamp(5rem, 10vw, 8.5rem);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --papel: url("img/art/paper-dark.webp");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--obsidiana);
+  color: var(--marfil);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--texto);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  overflow-x: clip;
+}
+/* Grano de película muy leve sobre toda la sala. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, var(--oro) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  color: #fff;
+}
+cite {
+  font-style: italic;
+}
+:focus-visible {
+  outline: 1px solid var(--oro);
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--borgona);
+  color: var(--marfil);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--marfil);
+  color: var(--obsidiana);
+}
+.skip:focus {
+  top: 1rem;
+}
+.prose {
+  display: grid;
+  gap: 1em;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+.lead {
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+  max-width: 26em;
+}
+/* Etiqueta pequeña en Cinzel: navegación y rótulos de sala. */
+.label {
+  font-family: var(--nav);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  font-family: var(--nav);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--marfil);
+  background: var(--borgona);
+  border: 1px solid color-mix(in srgb, var(--oro) 45%, transparent);
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.btn:hover {
+  background: var(--borgona-luz);
+  border-color: var(--oro);
+  color: #fff;
+}
+.btn-quiet {
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  min-height: 44px;
+  font-family: var(--nav);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ceniza);
+  cursor: pointer;
+  text-decoration: underline 1px color-mix(in srgb, var(--oro) 50%, transparent);
+  text-underline-offset: 0.5em;
+}
+.btn-quiet:hover {
+  color: var(--marfil);
+}
+.todo {
+  margin-top: 2rem;
+  max-width: 34rem;
+  padding: 0.8rem 1rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #e9d6a5;
+  background: rgba(165, 138, 89, 0.08);
+  border: 1px dashed rgba(165, 138, 89, 0.55);
+}
+
+/* ---------- Barra ---------- */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem var(--gutter);
+  background: linear-gradient(var(--obsidiana), rgba(9, 9, 11, 0));
+  transition: background 0.5s var(--ease);
+}
+.bar.is-solid {
+  background: rgba(9, 9, 11, 0.88);
+  backdrop-filter: blur(6px);
+}
+.mark,
+.bar-tools a,
+.bar-tools button {
+  font-family: var(--nav);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--marfil);
+}
+.mark {
+  font-size: 0.86rem;
+  letter-spacing: 0.32em;
+}
+.bar-tools {
+  text-shadow: 0 0 0.8rem rgba(9, 9, 11, 0.95), 0 0 0.3rem rgba(9, 9, 11, 0.9);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.5vw, 2rem);
+}
+.bar-tools button {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.bar-tools .lang {
+  color: var(--ceniza);
+}
+.sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ceniza) !important;
+}
+.sound[aria-pressed="true"] {
+  color: var(--marfil) !important;
+}
+/* Tres trazos que ondulan solo cuando el sonido está activo. */
+.sound-ico {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.sound-ico i {
+  width: 1px;
+  height: 3px;
+  background: currentColor;
+}
+.sound[aria-pressed="true"] .sound-ico i {
+  animation: sound 1.6s ease-in-out infinite alternate;
+}
+.sound-ico i:nth-child(2) {
+  animation-delay: -0.5s !important;
+}
+.sound-ico i:nth-child(3) {
+  animation-delay: -1s !important;
+}
+@keyframes sound {
+  from {
+    height: 3px;
+  }
+  to {
+    height: 10px;
+  }
+}
+@media (max-width: 30rem) {
+  .sound-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  align-content: center;
+  padding: 6rem var(--gutter) 3rem;
+  background: var(--obsidiana);
+  overflow: hidden;
+}
+.menu[hidden] {
+  display: none;
+}
+.menu-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
+.menu nav {
+  position: relative;
+}
+.menu ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.menu a {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  text-decoration: none;
+}
+.menu a:hover {
+  color: var(--oro);
+}
+
+/* ---------- Portada: el cuervo y la frase ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 7rem var(--gutter) 6rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+.raven {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--obsidiana);
+}
+.raven-still,
+.raven-v {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 40%;
+}
+.raven-v {
+  opacity: 0;
+}
+.raven-v.is-on {
+  opacity: 1;
+}
+/* Sombra a la izquierda para que la frase respire sobre la niebla. */
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0, rgba(9, 9, 11, 0) 8rem),
+    linear-gradient(90deg, rgba(9, 9, 11, 0.86) 0%, rgba(9, 9, 11, 0.55) 34%, rgba(9, 9, 11, 0) 58%),
+    linear-gradient(0deg, var(--obsidiana) 0%, rgba(9, 9, 11, 0) 22%);
+}
+.hero-copy {
+  max-width: 48vw;
+}
+@media (min-width: 44rem) {
+  .q-line {
+    white-space: nowrap;
+  }
+}
+.quote {
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-quote);
+  line-height: 1.16;
+  letter-spacing: 0;
+  text-shadow: 0 0 2rem rgba(9, 9, 11, 0.85);
+}
+.q-line {
+  display: block;
+}
+.q-line + .q-line {
+  margin-top: 0.12em;
+  padding-left: 1.4em;
+}
+.sign {
+  margin: 1.4rem 0 0 1.6em;
+  font-family: var(--firma);
+  font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem);
+  line-height: 1;
+  color: var(--oro);
+}
+.enter {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  font-family: var(--nav);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--marfil);
+}
+.enter::after {
+  content: "";
+  width: 1px;
+  height: 2.6rem;
+  background: linear-gradient(var(--marfil), transparent);
+  transform-origin: 50% 0;
+  animation: descend 3.4s var(--ease) infinite;
+}
+@keyframes descend {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+/* Velo: las alas del cuervo cubren la pantalla al entrar. */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: var(--obsidiana);
+  opacity: 0;
+}
+
+/* La frase aparece verso a verso, como si la luz la descubriera. */
+.js.intro .q-line,
+.js.intro .sign,
+.js.intro .enter {
+  opacity: 0;
+}
+.js.intro .raven {
+  opacity: 0;
+}
+
+@media (max-width: 44rem), (orientation: portrait) and (max-width: 64rem) {
+  .hero {
+    align-items: end;
+    padding-bottom: 6.5rem;
+  }
+  /* En vertical el cuervo entero ocupa la parte alta y la frase respira debajo, sobre negro. */
+  .raven {
+    inset: 0 0 auto 0;
+    height: min(64svh, 122vw);
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+    mask-image: linear-gradient(180deg, #000 72%, transparent);
+  }
+  .raven-still,
+  .raven-v {
+    object-position: 86% 30%;
+  }
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(9, 9, 11, 0.6) 0, rgba(9, 9, 11, 0) 6rem),
+      linear-gradient(0deg, var(--obsidiana) 30%, rgba(9, 9, 11, 0) 50%);
+  }
+  .hero-copy {
+    max-width: none;
+  }
+  .quote {
+    font-size: clamp(1.55rem, 1rem + 2.6vw, 2.6rem);
+  }
+  .q-line + .q-line {
+    padding-left: 0.8em;
+  }
+}
+
+/* Plumas suspendidas: flotan muy despacio, con paralaje propio. */
+.feather {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  height: auto;
+  filter: drop-shadow(0 1.2rem 1.4rem rgba(0, 0, 0, 0.6));
+  animation: hover 14s ease-in-out infinite alternate;
+}
+@keyframes hover {
+  from {
+    transform: translate3d(0, -0.6rem, 0) rotate(-4deg);
+  }
+  to {
+    transform: translate3d(0.8rem, 0.9rem, 0) rotate(6deg);
+  }
+}
+.f1 {
+  width: clamp(4rem, 7vw, 7rem);
+  left: 30%;
+  top: 13%;
+  rotate: -34deg;
+  opacity: 0.8;
+}
+.f2 {
+  width: clamp(2.6rem, 4vw, 4rem);
+  left: 47%;
+  bottom: 17%;
+  rotate: 18deg;
+  animation-duration: 11s;
+  opacity: 0.85;
+}
+.f3 {
+  width: clamp(3.5rem, 5vw, 5.5rem);
+  left: 3%;
+  bottom: 6%;
+  rotate: -60deg;
+  animation-duration: 17s;
+  filter: blur(3px) drop-shadow(0 1rem 1rem rgba(0, 0, 0, 0.6));
+  opacity: 0.55;
+}
+.f4 {
+  width: clamp(6rem, 12vw, 11rem);
+  right: 4%;
+  top: 6%;
+  rotate: 32deg;
+  animation-duration: 18s;
+}
+.f5 {
+  width: clamp(7rem, 14vw, 14rem);
+  left: 40%;
+  bottom: 2%;
+  rotate: -12deg;
+  animation-duration: 21s;
+}
+@media (max-width: 44rem), (orientation: portrait) and (max-width: 64rem), (max-height: 32rem) {
+  .f1,
+  .f2 {
+    display: none;
+  }
+  .f4 {
+    opacity: 0.4;
+  }
+  .f5 {
+    width: 6rem;
+    left: auto;
+    right: 6%;
+  }
+}
+
+/* ---------- Secciones ---------- */
+
+.sec {
+  position: relative;
+  padding: var(--sec-y) var(--gutter);
+}
+.sec > h2,
+.inner > h2,
+.text > h2 {
+  margin-bottom: 1.6rem;
+}
+
+/* Umbral: quién es, en sus palabras. */
+.threshold {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: clamp(2rem, 7vw, 7rem);
+  row-gap: 1.6rem;
+  align-items: start;
+  background: linear-gradient(var(--obsidiana), rgba(9, 9, 11, 0.7) 30%, var(--obsidiana)), var(--papel) center / 640px;
+}
+.threshold h2 {
+  font-size: clamp(2.8rem, 2rem + 3.4vw, 5rem);
+  letter-spacing: 0.02em;
+}
+.threshold .label {
+  display: block;
+  margin-top: 1rem;
+}
+.tagline {
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  line-height: 1.3;
+  color: var(--oro);
+  margin-bottom: 1.2rem;
+  max-width: 24em;
+}
+.paths {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--linea);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(2rem, 5vw, 4.5rem);
+}
+.paths a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 44px;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+  text-decoration: none;
+}
+.paths a::before {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background: var(--oro);
+  transition: width 0.4s var(--ease);
+}
+.paths a:hover::before {
+  width: 2.8rem;
+}
+@media (max-width: 52rem) {
+  .threshold {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Escenas a sangre: una lámina viva que ocupa el ancho y se funde en negro. */
+.plate {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(100svh, 62vw);
+  min-height: 26rem;
+  z-index: -1;
+  overflow: hidden;
+}
+.plate img,
+.plate video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+}
+.plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--obsidiana) 3%, rgba(9, 9, 11, 0.5) 42%, rgba(9, 9, 11, 0.1) 78%, var(--obsidiana) 100%);
+}
+.scene {
+  position: absolute;
+  inset: 0;
+}
+.scene-v {
+  opacity: 0;
+  transition: opacity 1.6s var(--ease);
+}
+.scene-v.is-on {
+  opacity: 1;
+}
+/* Variación lenta de la luz de la luna. */
+.moonlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(28% 40% at 50% 34%, rgba(220, 226, 235, 0.16), transparent 70%);
+  mix-blend-mode: screen;
+  animation: moon 14s ease-in-out infinite alternate;
+}
+@keyframes moon {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Dos velos de niebla a distinta altura y velocidad. */
+.fog {
+  position: absolute;
+  inset: auto -30% 8% -30%;
+  height: 38%;
+  pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(200, 204, 214, 0.12), transparent 70%);
+  filter: blur(14px);
+  animation: fog 46s linear infinite alternate;
+}
+.fog.two {
+  bottom: 20%;
+  height: 26%;
+  opacity: 0.7;
+  animation-duration: 70s;
+  animation-direction: alternate-reverse;
+}
+@keyframes fog {
+  from {
+    transform: translateX(-8%);
+  }
+  to {
+    transform: translateX(8%);
+  }
+}
+.darkness,
+.next {
+  isolation: isolate;
+}
+.darkness .inner {
+  padding-top: min(54svh, 36vw);
+}
+.darkness .prose {
+  margin-bottom: 3rem;
+}
+.verses-intro {
+  font-family: var(--verso);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  color: var(--ceniza);
+  margin-bottom: 0.6rem;
+}
+.verses {
+  list-style: none;
+  margin: 0 0 3rem;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-verso);
+  line-height: 1.25;
+}
+.verses li:nth-child(2) {
+  padding-left: 1.2em;
+}
+.verses li:nth-child(3) {
+  padding-left: 2.4em;
+}
+.verses li:nth-child(4) {
+  padding-left: 3.6em;
+}
+.verses li:nth-child(5) {
+  padding-left: 4.8em;
+  color: var(--oro);
+}
+.after {
+  max-width: 34em;
+}
+.creed {
+  margin: 3.5rem 0 0 clamp(0rem, 22vw, 20rem);
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--borgona-luz);
+  max-width: 22em;
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+}
+@media (max-width: 44rem) {
+  .verses li {
+    padding-left: 0 !important;
+  }
+  .creed {
+    margin-left: 0;
+  }
+}
+
+/* El cuervo: la obra del nido entre memorias y la letanía. */
+.crow {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.crow.solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.crow.solo .text {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.artwork {
+  margin: 0;
+  position: relative;
+}
+.artwork img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 2.5rem 4rem -1.5rem rgba(0, 0, 0, 0.9);
+}
+.artwork figcaption {
+  margin-top: 0.9rem;
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--ceniza);
+}
+.crow .lead {
+  margin-bottom: 2rem;
+}
+.litany {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-verso);
+  line-height: 1.22;
+}
+.litany li:last-child {
+  font-size: 0.8em;
+  color: color-mix(in srgb, var(--marfil) 82%, var(--ceniza));
+}
+.flight {
+  max-width: 30em;
+  color: var(--ceniza);
+}
+.closing {
+  margin-top: 1.6rem;
+  max-width: 32em;
+}
+/* Con la obra del nido al lado, la pluma grande queda detrás del texto y más tenue, para que nunca tape una línea. */
+.crow .text {
+  position: relative;
+  z-index: 1;
+}
+.crow:not(.solo) .f4 {
+  z-index: 0;
+  right: -1.5%;
+  top: 3%;
+  opacity: 0.32;
+}
+@media (max-width: 52rem) {
+  .crow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- El libro: sala de exposición ---------- */
+
+.book {
+  padding-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.stage {
+  position: relative;
+  height: min(100svh, 56.25vw);
+  min-height: 34rem;
+  overflow: hidden;
+  --w: clamp(9.5rem, 15vw, 15.5rem);
+  --plinth: 25.5%;
+}
+.stage-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--obsidiana) 0%, rgba(9, 9, 11, 0) 9%), linear-gradient(180deg, var(--obsidiana) 0%, rgba(9, 9, 11, 0) 14%);
+}
+.volume {
+  --t: calc(var(--w) * 0.06);
+  position: absolute;
+  left: 50%;
+  bottom: var(--plinth);
+  width: var(--w);
+  translate: -50% 0;
+  z-index: 1;
+  perspective: 1100px;
+}
+.volume-3d {
+  position: relative;
+  aspect-ratio: 600 / 902;
+  transform-style: preserve-3d;
+  transform: rotateY(-26deg) rotateX(3deg);
+  transition: transform 1.2s var(--ease);
+}
+.volume-3d.is-turned {
+  transform: rotateY(154deg) rotateX(3deg);
+}
+.face {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.front,
+.back {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1px 3px 3px 1px;
+}
+.front {
+  transform: translateZ(calc(var(--t) / 2));
+  box-shadow: inset 4px 0 6px rgba(0, 0, 0, 0.35);
+}
+/* Luz de la sala sobre las tapas: más clara arriba, donde cae el haz. */
+.front + .gloss {
+  inset: 0;
+  transform: translateZ(calc(var(--t) / 2 + 0.5px));
+  background: linear-gradient(170deg, rgba(255, 245, 225, 0.16), rgba(255, 245, 225, 0) 38%, rgba(0, 0, 0, 0.18));
+  pointer-events: none;
+}
+.back {
+  transform: rotateY(180deg) translateZ(calc(var(--t) / 2));
+}
+.spine {
+  top: 0;
+  left: calc(var(--t) / -2);
+  width: var(--t);
+  height: 100%;
+  object-fit: fill;
+  transform: rotateY(-90deg);
+  filter: brightness(0.82);
+}
+.edge {
+  top: 1%;
+  right: calc(var(--t) / -2);
+  width: var(--t);
+  height: 98%;
+  background: repeating-linear-gradient(90deg, #e2d8c4 0 1px, #c9bda4 1px 2px);
+  transform: rotateY(90deg);
+  filter: brightness(0.75);
+}
+.volume::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -20%;
+  bottom: -0.6rem;
+  height: 1.4rem;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.85), transparent);
+  z-index: -1;
+}
+.beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 34vw;
+  height: 100%;
+  translate: -50% 0;
+  pointer-events: none;
+  background: radial-gradient(40% 60% at 50% 70%, rgba(255, 236, 200, 0.1), transparent 70%);
+  mix-blend-mode: screen;
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.stage-tools {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  translate: -50% 0;
+  z-index: 2;
+  display: flex;
+  gap: 1.6rem;
+  text-shadow: 0 0 0.6rem var(--obsidiana), 0 0 1.2rem var(--obsidiana);
+}
+@media (min-width: 44rem) {
+  .stage-tools {
+    left: calc(50% + var(--w) * 0.62);
+    bottom: calc(var(--plinth) + 16%);
+    translate: 0 0;
+    flex-direction: column;
+    gap: 0.2rem;
+    align-items: flex-start;
+  }
+}
+.placard {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: 72rem;
+  margin: clamp(2rem, 5vw, 4rem) auto 0;
+  padding: 0 var(--gutter);
+}
+.placard h2 {
+  margin-bottom: 0.6rem;
+}
+.placard h2 cite {
+  font-style: normal;
+}
+.book-meta {
+  margin-bottom: 2rem;
+}
+.synopsis {
+  display: grid;
+  gap: 1em;
+  text-wrap: pretty;
+}
+.synopsis .opening {
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  line-height: 1.3;
+}
+.actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.6rem;
+  align-items: center;
+}
+@media (max-width: 52rem) {
+  .placard {
+    grid-template-columns: 1fr;
+  }
+}
+/* Páginas de muestra. */
+.samples {
+  width: min(64rem, 94vw);
+  max-height: 92svh;
+  padding: 2rem;
+  color: var(--marfil);
+  background: var(--obsidiana-2);
+  border: 1px solid var(--linea);
+}
+.samples::backdrop {
+  background: rgba(9, 9, 11, 0.86);
+}
+.samples-pages {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-top: 1.2rem;
+}
+.samples-pages img {
+  height: min(70svh, 44rem);
+  width: auto;
+  scroll-snap-align: center;
+}
+
+/* ---------- Poemas ---------- */
+
+.poems {
+  background: linear-gradient(var(--obsidiana), rgba(9, 9, 11, 0.78) 30%, var(--obsidiana)), var(--papel) center / 640px;
+}
+.poems .lead {
+  margin-top: -0.4rem;
+}
+.poems-empty {
+  margin-top: 2.2rem;
+  max-width: 32em;
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--borgona-luz);
+  color: var(--ceniza);
+}
+.reader {
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: 3rem;
+}
+@media (max-width: 48rem) {
+  .reader {
+    grid-template-columns: 1fr;
+  }
+}
+.poem-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.poem-tab {
+  min-height: 44px;
+  padding: 0;
+  font: 600 1.2rem var(--head);
+  color: var(--ceniza);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.poem-tab[aria-pressed="true"] {
+  color: var(--marfil);
+}
+.poem h3 {
+  font-size: var(--fs-verso);
+  margin-bottom: 1.4rem;
+}
+.stanza {
+  font-family: var(--verso);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.2em;
+}
+.poem-lang {
+  margin-top: 1rem;
+}
+
+/* ---------- 2027 ---------- */
+
+.next .inner {
+  padding-top: min(34svh, 22vw);
+}
+.next .year {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: clamp(4.5rem, 3rem + 9vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--oro);
+  margin: 0.4rem 0 1.6rem -0.04em;
+}
+
+/* ---------- El autor: íntimo ---------- */
+
+.author {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+.portrait {
+  margin: 0;
+  position: sticky;
+  top: 6rem;
+}
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--obsidiana-2);
+  outline: 1px solid var(--linea);
+  outline-offset: 0.7rem;
+}
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portrait figcaption {
+  margin-top: 1.4rem;
+}
+/* Con su retrato (foto apaisada en blanco y negro): columna más ancha y el marco sigue a la foto.
+   La foto no se toca; solo una sombra interior funde los bordes claros con la noche de la página. */
+.author.has-photo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.has-photo .portrait-frame {
+  aspect-ratio: 1439 / 1079;
+}
+.has-photo .portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 4.5rem 1rem rgba(9, 9, 11, 0.55);
+}
+.author .prose p.first::first-letter {
+  float: left;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 3.6em;
+  line-height: 0.86;
+  margin: 0.06em 0.1em 0 0;
+  color: var(--oro);
+}
+@media (max-width: 52rem) {
+  .author {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    position: relative;
+    top: 0;
+    max-width: 22rem;
+  }
+  .author.has-photo {
+    grid-template-columns: 1fr;
+  }
+  .has-photo .portrait {
+    max-width: 34rem;
+  }
+}
+
+/* ---------- Al lector: la carta ---------- */
+
+.letter {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.welcome {
+  margin-top: 2.6rem;
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-verso);
+}
+.signature {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 0.2rem;
+}
+.signature .name {
+  font-size: var(--fs-small);
+  color: var(--ceniza);
+}
+.signature .alias {
+  font-family: var(--firma);
+  font-size: clamp(3rem, 2.4rem + 2.4vw, 4.4rem);
+  line-height: 1.05;
+  color: var(--oro);
+}
+.js .signature .alias {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 2.6s var(--ease) 0.3s;
+}
+.js .signature.is-in .alias {
+  clip-path: inset(0 0 0 0);
+}
+.links-block {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--linea);
+}
+.links-block h3 {
+  margin-bottom: 1rem;
+}
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2.4rem var(--gutter);
+  border-top: 1px solid var(--linea);
+  font-size: var(--fs-small);
+  color: var(--ceniza);
+}
+
+/* Revelado con tinta para las láminas. */
+.js .ink-reveal {
+  -webkit-mask: url("img/art/ink-mask.webp") center / 0% no-repeat;
+  mask: url("img/art/ink-mask.webp") center / 0% no-repeat;
+  transition: -webkit-mask-size 2.6s var(--ease), mask-size 2.6s var(--ease);
+}
+.js .ink-reveal.is-in {
+  -webkit-mask-size: 420%;
+  mask-size: 420%;
+}
+.js .ink-reveal.is-done {
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* Elementos que aparecen al llegar. */
+.js .rise {
+  opacity: 0;
+  translate: 0 1.2rem;
+  transition: opacity 1.2s var(--ease), translate 1.2s var(--ease);
+}
+.js .rise.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.lost {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .ink-reveal {
+    -webkit-mask: none;
+    mask: none;
+  }
+  .js .rise {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .js .signature .alias {
+    clip-path: none;
+  }
+}
