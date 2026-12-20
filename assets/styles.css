@@ -86,6 +86,7 @@
   --sec-y: clamp(5rem, 10vw, 8.5rem);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --papel: url("img/art/paper-dark.webp");
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *,
@@ -116,7 +117,35 @@ body::after {
   z-index: 60;
   pointer-events: none;
   opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: var(--grano);
+}
+/* La barra, el índice y el velo van por encima del QR (que no lleva grano).
+   El índice y el velo son opacos: llevan su propio grano para verse igual que antes.
+   La barra es translúcida: su grano se reparte según su propia opacidad, como antes. */
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: var(--grano);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+.bar.is-solid::after {
+  opacity: 0.044;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.menu::after,
+.veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: var(--grano);
 }
 img,
 video {
@@ -255,7 +284,7 @@ cite {
 .bar {
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: 50;
+  z-index: 63;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -349,7 +378,7 @@ cite {
 .menu {
   position: fixed;
   inset: 0;
-  z-index: 45;
+  z-index: 62;
   display: grid;
   align-content: center;
   padding: 6rem var(--gutter) 3rem;
@@ -504,7 +533,7 @@ cite {
 .veil {
   position: fixed;
   inset: 0;
-  z-index: 55;
+  z-index: 64;
   pointer-events: none;
   background: var(--obsidiana);
   opacity: 0;
@@ -1337,6 +1366,209 @@ cite {
   color: var(--ceniza);
 }
 
+/* ---------- Edición digital (venta del PDF en Payhip) ---------- */
+
+.digital {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  background: radial-gradient(ellipse 60% 55% at 70% 55%, rgba(104, 21, 34, 0.07), transparent 70%), var(--obsidiana);
+}
+/* Separador: dos hilos de oro que nacen de un rombo granate. */
+.ed-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  max-width: 34rem;
+  margin: 0 auto clamp(3rem, 6vw, 4.5rem);
+}
+.ed-sep i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to var(--to, right), transparent, color-mix(in srgb, var(--oro) 70%, transparent));
+}
+.ed-sep i:first-child {
+  transform-origin: right;
+}
+.ed-sep i:last-child {
+  --to: left;
+  transform-origin: left;
+}
+.ed-sep b {
+  width: 0.42rem;
+  height: 0.42rem;
+  rotate: 45deg;
+  background: var(--borgona-luz);
+  box-shadow: 0 0 0 3px var(--obsidiana), 0 0 0 4px color-mix(in srgb, var(--oro) 55%, transparent);
+}
+.js .ed-sep i {
+  scale: 0 1;
+  transition: scale 2.2s var(--ease) 0.3s;
+}
+.js .ed-sep b {
+  opacity: 0;
+  transition: opacity 1.4s var(--ease);
+}
+.js .ed-sep.is-in i {
+  scale: 1 1;
+}
+.js .ed-sep.is-in b {
+  opacity: 1;
+}
+.ed {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: center;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+.ed-text .label {
+  margin-bottom: 1rem;
+}
+.ed-text h2 {
+  margin-bottom: 1.6rem;
+}
+.ed-text h2 cite {
+  font-style: normal;
+}
+.ed-quote {
+  margin: 0 0 2.2rem;
+  padding-left: 1.2rem;
+  border-left: 1px solid color-mix(in srgb, var(--borgona-luz) 70%, transparent);
+  font-family: var(--verso);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+}
+.ed-quote p {
+  margin: 0;
+}
+.ed-lines {
+  list-style: none;
+  margin: 0 0 1.8rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--head);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  letter-spacing: 0.02em;
+}
+.ed-lines li:last-child {
+  color: var(--oro);
+  font-style: italic;
+}
+.ed-desc {
+  max-width: 30em;
+  margin: 0 0 2rem;
+  color: color-mix(in srgb, var(--marfil) 86%, var(--ceniza));
+  text-wrap: pretty;
+}
+.ed-meta {
+  margin: 0 0 0.4rem;
+  color: var(--ceniza);
+}
+.ed-price {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--oro);
+}
+.ed-buy {
+  margin: 1.6rem 0 1.4rem;
+}
+.ed-fine {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ceniza);
+}
+/* El QR, en una ventana gótica. Nada se superpone al código: fondo blanco, margen intacto. */
+.ed-qr {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+}
+.qr-window {
+  position: relative;
+  z-index: 61; /* por encima del grano de película: el QR queda limpio */
+  display: grid;
+  width: 231px; /* 205 px de código (41 módulos × 5 px, nítidos) + marco */
+  max-width: 100%;
+  text-decoration: none;
+}
+.qr-arch {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px;
+  overflow: visible;
+}
+.qr-arch path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.qr-arch .arch-out {
+  stroke: color-mix(in srgb, var(--oro) 80%, transparent);
+  stroke-width: 1;
+}
+.qr-arch .arch-in {
+  stroke: color-mix(in srgb, var(--oro) 35%, transparent);
+  stroke-width: 1;
+}
+.qr-arch .arch-gem {
+  fill: var(--borgona-luz);
+  stroke: none;
+}
+.qr-plate {
+  display: block;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--oro) 80%, transparent);
+  border-top: 0;
+  box-shadow: inset 0 0 0 7px var(--obsidiana), inset 0 0 0 8px color-mix(in srgb, var(--oro) 35%, transparent);
+  background: var(--obsidiana);
+}
+.qr-code {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+.qr-window:hover .arch-out,
+.qr-window:focus-visible .arch-out {
+  stroke: var(--oro);
+}
+.ed-qr figcaption {
+  max-width: 231px;
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--ceniza);
+}
+.js .ed-qr {
+  opacity: 0;
+  translate: 0 1.6rem;
+  transition: opacity 1.8s var(--ease) 0.5s, translate 1.8s var(--ease) 0.5s;
+}
+.js .ed-qr.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+/* Tablet y móvil: primero la compra directa; el QR sigue disponible debajo. */
+@media (max-width: 52rem) {
+  .ed {
+    grid-template-columns: 1fr;
+  }
+  .ed-buy .btn {
+    width: 100%;
+    max-width: 26rem;
+    justify-content: center;
+  }
+}
+
 /* Revelado con tinta para las láminas. */
 .js .ink-reveal {
   -webkit-mask: url("img/art/ink-mask.webp") center / 0% no-repeat;
@@ -1386,6 +1618,14 @@ cite {
   .js .rise {
     opacity: 1;
     translate: 0 0;
+  }
+  .js .ed-qr,
+  .js .ed-sep b {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .js .ed-sep i {
+    scale: 1 1;
   }
   .js .signature .alias {
     clip-path: none;
