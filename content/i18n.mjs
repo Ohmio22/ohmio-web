@@ -1,0 +1,303 @@
+// Textos de la web en los dos idiomas.
+// Español: textos originales de Rubén López Palacio (Ohmio), sin cambios.
+// Inglés: traducción para revisar por el autor.
+// Regla: nada inventado. Lo que falta va en `todo` y solo se ve en la vista previa.
+
+export default {
+  es: {
+    lang: "es",
+    locale: "es_ES",
+    otherLabel: "English",
+    meta: {
+      title: "Ohmio | Poesía de Rubén López Palacio",
+      description:
+        "«Porque somos el anhelo de la esencia que un día quiso saciar su deseo». Web oficial de Ohmio, poeta del romanticismo oscuro y autor de El llanto del Cuervo.",
+    },
+    skip: "Saltar al contenido",
+    nav: {
+      label: "Secciones",
+      open: "Índice",
+      close: "Cerrar",
+      home: "Inicio",
+      threshold: "Ohmio",
+      darkness: "Su oscuridad",
+      crow: "El cuervo",
+      book: "El llanto del Cuervo",
+      poems: "Poemas",
+      next: "2027",
+      author: "El autor",
+      reader: "Al lector",
+    },
+    hero: {
+      phrase: "Porque somos el anhelo de la esencia que un día quiso saciar su deseo.",
+      // La frase tal como la escribió Ohmio, en dos versos.
+      lines: ["Porque somos el anhelo de la esencia", "que un día quiso saciar su deseo."],
+      art: "Un cuervo común posado sobre la piedra de una abadía en ruinas, bajo la luz de la luna y entre la niebla",
+      sign: "Ohmio",
+      scroll: "Entrar",
+      sound: "Sonido",
+      soundOn: "Activar el sonido ambiente",
+      soundOff: "Silenciar el sonido ambiente",
+    },
+    threshold: {
+      title: "Ohmio",
+      tagline: "Poeta del romanticismo oscuro y la decadencia de lo sublime.",
+      body: [
+        "Entre la fragilidad de la existencia y la eternidad de lo que anhelamos, escribo sobre aquello que el silencio se resiste a confesar.",
+        "Mi poesía recorre los confines del amor, la soledad, el deseo, la pérdida y lo sagrado. Un universo donde las emociones adquieren forma y hasta las sombras conservan memoria.",
+        "Soy Rubén López Palacio. Artista, poeta y autor de El llanto del Cuervo.",
+      ],
+      paths: [
+        ["darkness", "Descubre mi poesía"],
+        ["author", "El hombre detrás del cuervo"],
+        ["book", "El llanto del Cuervo"],
+      ],
+    },
+    darkness: {
+      title: "La naturaleza de mi oscuridad",
+      body: [
+        "Mi poesía nace de una constante confrontación entre lo que somos, lo que anhelamos ser y aquello que alguna vez fuimos.",
+        "Me fascina la naturaleza de lo efímero, la corrupción de lo sublime, la contradicción del deseo, la dignidad del que permanece herido y la silenciosa decadencia de aquello que un día consideramos sagrado.",
+      ],
+      versesIntro: "En mis versos,",
+      verses: ["el tiempo suspira,", "el silencio se contradice,", "la gravedad condena,", "el fuego se prostituye", "y el olvido recuerda."],
+      after:
+        "Encuentro en el simbolismo, el romanticismo oscuro, el decadentismo y la reflexión existencial un lenguaje próximo a mi manera de percibir el mundo. Sin embargo, incluso en mis composiciones más sombrías permanece una búsqueda espiritual, una inquietud por comprender la relación entre la fragilidad del hombre y la eternidad de Dios.",
+      creed: "Creo en lo absoluto, aunque escriba frecuentemente sobre su pérdida.",
+    },
+    crow: {
+      title: "El cuervo",
+      art: "Un nido de ramas negras entretejido con cartas antiguas, en el hueco de un muro de piedra en ruinas, bajo la luz de la luna",
+      artCaption: "Inspirada en «aquel que entreteje su último refugio entre los restos de su memoria».",
+      lead: "El cuervo se ha convertido en una extensión de mi identidad poética.",
+      litany: [
+        "Un testigo de lo que perece.",
+        "Un desterrado que contempla desde la distancia.",
+        "Una criatura que, aun siendo considerada de mal augurio, conserva la voluntad de desplegar sus alas sobre un mundo que apenas comprende.",
+      ],
+      body: "En ocasiones soy aquel que emprende el vuelo. En otras, aquel que entreteje su último refugio entre los restos de su memoria.",
+      closing: "El llanto del Cuervo recoge parte de esa travesía interior, donde confluyen el amor, el deseo, la soledad, la fe, el desencanto y la inevitable confrontación del ser humano consigo mismo.",
+    },
+    book: {
+      title: "El llanto del Cuervo",
+      kind: "Poemario de Ohmio, 2026",
+      // Texto de la contraportada.
+      synopsis: [
+        "Una habitación sin respuesta. Un rostro que persiste en la memoria. Una flor que pierde su color.",
+        "En El llanto del Cuervo, Ohmio convierte la ausencia en paisaje y el pensamiento en una voz que interroga, acusa y busca consuelo. El amor, el desengaño y la fe atraviesan una poesía de imágenes intensas, donde la belleza conserva la huella de lo que se deshace.",
+        "Cuarenta y cuatro poemas en español, seguidos por sus versiones inglesas, acompañados por la presencia tenue de la tinta y la acuarela.",
+      ],
+      buy: "Comprar en Amazon",
+      turn: "Ver la contraportada",
+      turnBack: "Ver la portada",
+      look: "Hojear",
+      lookTitle: "Páginas de muestra",
+      close: "Cerrar",
+      samplesTodo: "Pendiente de material: de dos a cuatro páginas interiores del libro (PDF o imágenes) para la muestra «Hojear».",
+      coverAlt: "Cubierta de El llanto del Cuervo: un cuervo en tinta y acuarela con una lágrima granate y una rosa",
+      todo: "Pendiente de material: formatos disponibles (tapa blanda, Kindle), número de páginas e ISBN, si quieres mostrarlos.",
+    },
+    poems: {
+      title: "Poemas",
+      lead: "Una selección de poemas, en español y en inglés.",
+      read: "Leer en inglés",
+      readBack: "Leer en español",
+      list: "Lista de poemas",
+      empty: "Los primeros poemas se publicarán aquí muy pronto. Mientras tanto, El llanto del Cuervo ya está disponible.",
+      emptyCta: "Comprar el libro",
+      todo: "Pendiente de material: los poemas que quieras publicar, cada uno en español y en inglés, incluido «Caída» si quieres mostrar el poema del que nace la frase de la portada.",
+    },
+    next: {
+      title: "Próximamente",
+      year: "2027",
+      body: "Un segundo proyecto literario está en preparación y verá la luz en 2027.",
+      todo: "Pendiente de material: título, género o un breve avance, si quieres anunciarlo.",
+    },
+    author: {
+      title: "El hombre detrás del cuervo",
+      portraitAlt: "Retrato de Rubén López Palacio, Ohmio",
+      body: [
+        "Nací en Aragón, España, bajo el nombre de Rubén López Palacio. Con el tiempo, entre las vicisitudes de la vida y la necesidad de comprender aquello que escapa al entendimiento, encontré en Ohmio una manera de habitar mi propia existencia.",
+        "Soy poeta, artista y autodidacta. Un observador de las contradicciones humanas, de la belleza que sobrevive a la decadencia y de aquello que permanece cuando todo cuanto creíamos imperecedero comienza a desvanecerse.",
+        "La pérdida de mi madre en 2003 marcó profundamente mi manera de contemplar la vida. Desde entonces, el tiempo, la ausencia y la fragilidad de nuestra existencia han ocupado un lugar recurrente en mis reflexiones.",
+        "En 2013 abandoné España para establecerme en Filipinas. La distancia entre dos mundos, dos culturas y dos maneras de entender la realidad amplió mi percepción de la condición humana y de esa extraña necesidad que tenemos de pertenecer a alguien, a algún lugar o a algo que trascienda nuestra propia brevedad.",
+        "Mi sensibilidad encuentra en los colores, los sonidos, las formas y las palabras distintas maneras de expresar una misma emoción. Como artista tridimensional doy forma a la materia. Como poeta intento dar forma a lo intangible.",
+      ],
+      todo: "Pendiente de material: tu retrato artístico. Este marco está reservado para él; mientras tanto se ve el bodegón.",
+    },
+    reader: {
+      title: "Al lector",
+      body: [
+        "Escribo con la intención de despertar emociones.",
+        "Me interesa ese instante en el que una palabra ajena encuentra alojamiento en un recuerdo propio. Cuando un desconocido descubre, entre los versos de otro, aquello que durante años no supo expresar.",
+        "Quizás alguna vez hayas sentido la ausencia de alguien que todavía permanece a tu lado. Quizás hayas contemplado tu reflejo sin reconocerte o hayas amado con una intensidad para la que el mundo parecía carecer de respuesta.",
+        "Si alguna de mis palabras consigue detenerte en ese instante, habremos compartido algo que ni el tiempo ni la distancia podrán explicar del todo.",
+      ],
+      welcome: "Bienvenido a mi universo.",
+      sign: ["Rubén López Palacio", "Ohmio"],
+    },
+    contact: {
+      title: "Enlaces",
+      amazon: "El llanto del Cuervo en Amazon",
+      email: "Escribir un correo",
+      todo: "Pendiente de material: perfiles oficiales en redes sociales, un correo de contacto y, si quieres la sección «Escucha mis composiciones», los archivos de audio o los enlaces.",
+    },
+    footer: {
+      rights: "Rubén López Palacio. Todos los derechos reservados.",
+      top: "Volver al inicio",
+    },
+    notFound: {
+      title: "Esta página no existe",
+      body: "La dirección no lleva a ninguna página de esta web. Vuelve al inicio para seguir leyendo.",
+      back: "Volver al inicio",
+    },
+  },
+
+  en: {
+    lang: "en",
+    locale: "en_US",
+    otherLabel: "Español",
+    meta: {
+      title: "Ohmio | Poetry by Rubén López Palacio",
+      description:
+        "“Because we are the longing of the essence that once sought to quench its desire.” Official website of Ohmio, poet of dark romanticism and author of El llanto del Cuervo.",
+    },
+    skip: "Skip to content",
+    nav: {
+      label: "Sections",
+      open: "Contents",
+      close: "Close",
+      home: "Home",
+      threshold: "Ohmio",
+      darkness: "His darkness",
+      crow: "The crow",
+      book: "El llanto del Cuervo",
+      poems: "Poems",
+      next: "2027",
+      author: "The author",
+      reader: "To the reader",
+    },
+    hero: {
+      phrase: "Because we are the longing of the essence that once sought to quench its desire.",
+      lines: ["Because we are the longing of the essence", "that once sought to quench its desire."],
+      art: "A common raven perched on the stone of a ruined abbey, in moonlight and drifting fog",
+      sign: "Ohmio",
+      scroll: "Enter",
+      sound: "Sound",
+      soundOn: "Turn on ambient sound",
+      soundOff: "Mute ambient sound",
+    },
+    threshold: {
+      title: "Ohmio",
+      tagline: "A poet of dark romanticism and the decay of the sublime.",
+      body: [
+        "Between the fragility of existence and the eternity of what we long for, I write about what silence refuses to confess.",
+        "My poetry travels to the far edges of love, solitude, desire, loss and the sacred. A universe where emotions take shape and even shadows keep their memory.",
+        "I am Rubén López Palacio. Artist, poet and author of El llanto del Cuervo.",
+      ],
+      paths: [
+        ["darkness", "Discover my poetry"],
+        ["author", "The man behind the crow"],
+        ["book", "El llanto del Cuervo"],
+      ],
+    },
+    darkness: {
+      title: "The nature of my darkness",
+      body: [
+        "My poetry is born of a constant confrontation between what we are, what we long to be and what we once were.",
+        "I am fascinated by the nature of the ephemeral, the corruption of the sublime, the contradiction of desire, the dignity of those who remain wounded and the silent decay of what we once held sacred.",
+      ],
+      versesIntro: "In my verses,",
+      verses: ["time sighs,", "silence contradicts itself,", "gravity condemns,", "fire sells itself", "and oblivion remembers."],
+      after:
+        "In symbolism, dark romanticism, decadentism and existential reflection I find a language close to the way I perceive the world. And yet, even in my darkest compositions there remains a spiritual search, a restlessness to understand the bond between the fragility of man and the eternity of God.",
+      creed: "I believe in the absolute, though I often write about its loss.",
+    },
+    crow: {
+      title: "The crow",
+      art: "A nest of black twigs woven with old letters, in the hollow of a ruined stone wall, under moonlight",
+      artCaption: "Inspired by “the one who weaves his last refuge among the remains of his memory”.",
+      lead: "The crow has become an extension of my poetic identity.",
+      litany: [
+        "A witness to what perishes.",
+        "An exile who watches from afar.",
+        "A creature that, though held to be an ill omen, keeps the will to spread its wings over a world it barely understands.",
+      ],
+      body: "At times I am the one who takes flight. At others, the one who weaves his last refuge among the remains of his memory.",
+      closing: "El llanto del Cuervo gathers part of that inner journey, where love, desire, solitude, faith, disenchantment and the inevitable confrontation of human beings with themselves all meet.",
+    },
+    book: {
+      title: "El llanto del Cuervo",
+      kind: "Poetry by Ohmio, 2026",
+      // Back cover text, English version as printed.
+      synopsis: [
+        "An unanswered room. A face that persists in memory. A flower losing its color.",
+        "In El llanto del Cuervo, Ohmio turns absence into landscape and thought into a voice that questions, accuses, and seeks comfort. Love, disillusion, and faith move through a poetry of intense images, where beauty carries the trace of what is falling apart.",
+        "Forty-four Spanish poems, each followed by its English version, accompanied by faint ink and watercolor.",
+      ],
+      buy: "Buy on Amazon",
+      turn: "See the back cover",
+      turnBack: "See the front cover",
+      look: "Look inside",
+      lookTitle: "Sample pages",
+      close: "Close",
+      samplesTodo: "Material needed: two to four interior pages of the book (PDF or images) for the “Look inside” sample.",
+      coverAlt: "Cover of El llanto del Cuervo: a crow in ink and watercolour with a garnet tear and a rose",
+      todo: "Material needed: available formats (paperback, Kindle), page count and ISBN, if you want to show them.",
+    },
+    poems: {
+      title: "Poems",
+      lead: "A selection of poems, in Spanish and English.",
+      read: "Read in Spanish",
+      readBack: "Read in English",
+      list: "List of poems",
+      empty: "The first poems will be published here soon. In the meantime, El llanto del Cuervo is available now.",
+      emptyCta: "Buy the book",
+      todo: "Material needed: the poems you want to publish, each in Spanish and English, including “Caída” if you want to show the poem the home page phrase comes from.",
+    },
+    next: {
+      title: "Coming next",
+      year: "2027",
+      body: "A second literary project is in preparation and will be published in 2027.",
+      todo: "Material needed: title, genre or a short preview, if you want to announce it.",
+    },
+    author: {
+      title: "The man behind the crow",
+      portraitAlt: "Portrait of Rubén López Palacio, Ohmio",
+      body: [
+        "I was born in Aragon, Spain, under the name Rubén López Palacio. In time, between the trials of life and the need to understand what escapes understanding, I found in Ohmio a way to inhabit my own existence.",
+        "I am a poet, an artist and self-taught. An observer of human contradictions, of the beauty that survives decay and of what remains when everything we believed imperishable begins to fade.",
+        "The loss of my mother in 2003 deeply marked the way I look at life. Since then, time, absence and the fragility of our existence have held a recurring place in my reflections.",
+        "In 2013 I left Spain to settle in the Philippines. The distance between two worlds, two cultures and two ways of understanding reality widened my perception of the human condition and of that strange need we have to belong to someone, to some place or to something that transcends our own brevity.",
+        "My sensibility finds in colours, sounds, shapes and words different ways of expressing a single emotion. As a three-dimensional artist I give form to matter. As a poet I try to give form to the intangible.",
+      ],
+      todo: "Material needed: your artistic portrait. This frame is reserved for it; until then the still life is shown.",
+    },
+    reader: {
+      title: "To the reader",
+      body: [
+        "I write to awaken emotions.",
+        "I am drawn to that instant when someone else’s word finds lodging in a memory of one’s own. When a stranger discovers, in another’s verses, what for years they could not express.",
+        "Perhaps you have felt the absence of someone who is still by your side. Perhaps you have looked at your reflection without recognising yourself, or loved with an intensity for which the world seemed to have no answer.",
+        "If any of my words can hold you still in that instant, we will have shared something that neither time nor distance will ever fully explain.",
+      ],
+      welcome: "Welcome to my universe.",
+      sign: ["Rubén López Palacio", "Ohmio"],
+    },
+    contact: {
+      title: "Links",
+      amazon: "El llanto del Cuervo on Amazon",
+      email: "Send an email",
+      todo: "Material needed: official social media profiles, a contact email and, for a “Listen to my compositions” section, the audio files or links.",
+    },
+    footer: {
+      rights: "Rubén López Palacio. All rights reserved.",
+      top: "Back to top",
+    },
+    notFound: {
+      title: "This page doesn’t exist",
+      body: "This address doesn’t lead to any page on this site. Go back to the home page to keep reading.",
+      back: "Back to home",
+    },
+  },
+};

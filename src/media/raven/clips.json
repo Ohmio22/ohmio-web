@@ -1,0 +1,100 @@
+{
+ "blink": {
+  "frames_in": 49,
+  "peak": 46,
+  "frames_out": 93,
+  "seconds": 3.88,
+  "kb_1280": 969
+ },
+ "look_visitor": {
+  "frames_in": 97,
+  "peak": 88,
+  "frames_out": 177,
+  "seconds": 7.38,
+  "kb_1280": 1697
+ },
+ "spread": {
+  "frames_in": 73,
+  "peak": 72,
+  "frames_out": 73,
+  "seconds": 3.04,
+  "kb_1280": 935
+ },
+ "idle_breath": {
+  "frames_in": 73,
+  "peak": 51,
+  "frames_out": 103,
+  "seconds": 4.29,
+  "kb_1280": 877
+ },
+ "tilt_a": {
+  "frames_in": 73,
+  "peak": 66,
+  "frames_out": 133,
+  "seconds": 5.54,
+  "kb_1280": 1274
+ },
+ "caw": {
+  "frames_in": 73,
+  "peak": 54,
+  "frames_out": 109,
+  "seconds": 4.54,
+  "kb_1280": 1072
+ },
+ "feathers": {
+  "frames_in": 73,
+  "peak": 41,
+  "frames_out": 83,
+  "seconds": 3.46,
+  "kb_1280": 819
+ },
+ "look_around": {
+  "frames_in": 97,
+  "peak": 43,
+  "frames_out": 87,
+  "seconds": 3.62,
+  "kb_1280": 901
+ },
+ "abbey": {
+  "frames_in": 121,
+  "peak": 97,
+  "frames_out": 97,
+  "seconds": 4.04,
+  "kb_1280": 309
+ },
+ "shake": {
+  "frames_in": 73,
+  "peak": 45,
+  "frames_out": 91,
+  "seconds": 3.79,
+  "kb_1280": 938
+ },
+ "tail": {
+  "frames_in": 49,
+  "peak": 45,
+  "frames_out": 91,
+  "seconds": 3.79,
+  "kb_1280": 944
+ },
+ "throat": {
+  "frames_in": 49,
+  "peak": 46,
+  "frames_out": 93,
+  "seconds": 3.88,
+  "kb_1280": 972
+ },
+ "tilt_b": {
+  "frames_in": 73,
+  "peak": 70,
+  "frames_out": 141,
+  "seconds": 5.88,
+  "kb_1280": 1347
+ },
+ "wing_adjust": {
+  "frames_in": 73,
+  "peak": 63,
+  "frames_out": 127,
+  "seconds": 5.29,
+  "kb_1280": 1282
+ }
+}

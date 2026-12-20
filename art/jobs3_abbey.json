@@ -1,0 +1,17 @@
+[
+ {
+  "kind": "video",
+  "name": "abbey",
+  "start": "D:/Ohmio/art/raw/moon_ruins.png",
+  "prompt": "Realistic cinematic night footage, locked-off static camera on a tripod, no camera movement. The ruins of a gothic abbey under the full moon. Thin clouds drift slowly across the sky and past the moon, so the moonlight on the broken stone arches brightens and dims very gently. Layers of low fog roll slowly between the ruined walls and over the grass. Far away in the sky, two small dark ravens fly slowly across. Quiet, calm, melancholic atmosphere.",
+  "negative": "camera movement, camera shake, zoom, pan, dolly, cut, scene change, morphing buildings, collapsing walls, people, figures, fire, lightning, blood, red color, glowing eyes, cartoon, painting, blurry, low quality, flicker, text, watermark",
+  "w": 1280,
+  "h": 704,
+  "frames": 121,
+  "seed": 31,
+  "steps": 30,
+  "cfg": 5,
+  "shift": 8,
+  "fps": 24
+ }
+]
