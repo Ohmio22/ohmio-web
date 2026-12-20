@@ -458,6 +458,7 @@ function footer(lang) {
   return `<footer class="foot">
   <p>© ${site.book.year} ${esc(t.rights)}</p>
   <p><a href="#${IDS[lang].home}">${esc(t.top)}</a></p>
+  <p class="foot-credit">${esc(t.credit)}</p>
 </footer>`;
 }
 

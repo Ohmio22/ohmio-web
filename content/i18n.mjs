@@ -161,6 +161,7 @@ export default {
     },
     footer: {
       rights: "Rubén López Palacio. Todos los derechos reservados.",
+      credit: "Graznidos: National Park Service",
       top: "Volver al inicio",
     },
     notFound: {
@@ -326,6 +327,7 @@ export default {
     },
     footer: {
       rights: "Rubén López Palacio. All rights reserved.",
+      credit: "Raven calls: National Park Service",
       top: "Back to top",
     },
     notFound: {

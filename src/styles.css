@@ -1413,6 +1413,14 @@ cite {
   font-size: var(--fs-small);
   color: var(--ceniza);
 }
+/* Crédito de las grabaciones de cuervo (el National Park Service pide que se le cite). */
+.foot-credit {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+}
 
 /* ---------- Edición digital (venta del PDF en Payhip) ---------- */
 
