@@ -327,6 +327,51 @@ cite {
 .bar-tools .lang {
   color: var(--ceniza);
 }
+.sound-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+/* Volumen: una línea fina con un punto, visible solo con el sonido activo. */
+.sound-vol {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 4.5rem;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+.sound-vol[hidden] {
+  display: none;
+}
+.sound-vol::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--ceniza);
+}
+.sound-vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--marfil);
+}
+.sound-vol::-moz-range-track {
+  height: 1px;
+  background: var(--ceniza);
+}
+.sound-vol::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--marfil);
+}
+.sound-vol:focus-visible {
+  outline: 1px solid var(--marfil);
+  outline-offset: 4px;
+}
 .sound {
   display: inline-flex;
   align-items: center;
@@ -366,6 +411,9 @@ cite {
   }
 }
 @media (max-width: 30rem) {
+  .sound-vol {
+    width: 3.2rem;
+  }
   .sound-label {
     position: absolute;
     width: 1px;
@@ -1364,6 +1412,14 @@ cite {
   border-top: 1px solid var(--linea);
   font-size: var(--fs-small);
   color: var(--ceniza);
+}
+/* Crédito de las grabaciones de cuervo (el National Park Service pide que se le cite). */
+.foot-credit {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
 }
 
 /* ---------- Edición digital (venta del PDF en Payhip) ---------- */
