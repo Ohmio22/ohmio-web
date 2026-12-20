@@ -97,6 +97,20 @@ export default {
       coverAlt: "Cubierta de El llanto del Cuervo: un cuervo en tinta y acuarela con una lágrima granate y una rosa",
       todo: "Pendiente de material: formatos disponibles (tapa blanda, Kindle), número de páginas e ISBN, si quieres mostrarlos.",
     },
+    // Edición digital (texto de Rubén, literal). Venta en Payhip; el PDF nunca está en esta web.
+    digital: {
+      label: "Edición digital",
+      title: "El llanto del Cuervo",
+      quote: ["«Porque somos el anhelo de la esencia", "que un día quiso saciar su deseo.»"],
+      lines: ["Cuarenta y cuatro poemas.", "Dos idiomas.", "Una misma oscuridad."],
+      text: "Una edición bilingüe en español e inglés, acompañada por la delicadeza de la tinta y la acuarela.",
+      meta: "PDF · 120 páginas",
+      price: "₱550",
+      cta: "Adquirir edición digital",
+      scan: "Escanea el código QR para realizar tu compra.",
+      fine: ["Pago seguro mediante PayPal.", "Descarga disponible tras la confirmación del pago."],
+      qrLabel: "Código QR que lleva al pago de la edición digital de El llanto del Cuervo en Payhip",
+    },
     poems: {
       title: "Poemas",
       lead: "Una selección de poemas, en español y en inglés.",
@@ -244,6 +258,20 @@ export default {
       samplesTodo: "Material needed: two to four interior pages of the book (PDF or images) for the “Look inside” sample.",
       coverAlt: "Cover of El llanto del Cuervo: a crow in ink and watercolour with a garnet tear and a rose",
       todo: "Material needed: available formats (paperback, Kindle), page count and ISBN, if you want to show them.",
+    },
+    // Digital edition (Rubén's text, verbatim). Sold on Payhip; the PDF is never on this site.
+    digital: {
+      label: "Digital edition",
+      title: "El llanto del Cuervo",
+      quote: ["«For we are the yearning of the essence", "that once sought to quench its desire.»"],
+      lines: ["Forty-four poems.", "Two languages.", "One shared darkness."],
+      text: "A bilingual edition in Spanish and English, accompanied by the delicate presence of ink and watercolour.",
+      meta: "PDF · 120 pages",
+      price: "₱550",
+      cta: "Purchase Digital Edition",
+      scan: "Scan the QR code to purchase your copy.",
+      fine: ["Secure payment via PayPal.", "Download available upon payment confirmation."],
+      qrLabel: "QR code leading to the Payhip checkout for the digital edition of El llanto del Cuervo",
     },
     poems: {
       title: "Poems",

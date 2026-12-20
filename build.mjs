@@ -7,6 +7,7 @@ import { join } from "node:path";
 import site from "./site.config.mjs";
 import i18n from "./content/i18n.mjs";
 import poems from "./content/poems.mjs";
+import { qrSvg } from "./qr.mjs";
 
 const OUT = "dist";
 const PREVIEW = process.env.PREVIEW === "1";
@@ -20,8 +21,8 @@ const PAGES = {
 
 // Anclas de sección por idioma (la clave es común a los dos).
 const IDS = {
-  es: { home: "inicio", threshold: "ohmio", darkness: "oscuridad", crow: "cuervo", book: "libro", poems: "poemas", next: "proximamente", author: "autor", reader: "al-lector" },
-  en: { home: "home", threshold: "ohmio", darkness: "darkness", crow: "crow", book: "book", poems: "poems", next: "coming-next", author: "author", reader: "to-the-reader" },
+  es: { home: "inicio", threshold: "ohmio", darkness: "oscuridad", crow: "cuervo", book: "libro", digital: "edicion-digital", poems: "poemas", next: "proximamente", author: "autor", reader: "al-lector" },
+  en: { home: "home", threshold: "ohmio", darkness: "darkness", crow: "crow", book: "book", digital: "digital-edition", poems: "poems", next: "coming-next", author: "author", reader: "to-the-reader" },
 };
 
 // Ilustraciones (generadas con FLUX.2 klein, en src/img/art/, tamaños 800/1280/1920).
@@ -91,7 +92,12 @@ function jsonLd(lang) {
     url: `${abs(lang)}#${IDS[lang].book}`,
     sameAs: site.book.amazon,
     image: `${URL_ROOT}/assets/img/book/cubierta.jpg`,
-    offers: { "@type": "Offer", url: site.book.amazon, availability: "https://schema.org/InStock" },
+    offers: [
+      { "@type": "Offer", url: site.book.amazon, availability: "https://schema.org/InStock" },
+      ...(site.book.digital
+        ? [{ "@type": "Offer", name: t.digital.label, url: site.book.digital.checkout, price: String(site.book.digital.price), priceCurrency: site.book.digital.currency, availability: "https://schema.org/InStock" }]
+        : []),
+    ],
   };
   const quote = {
     "@type": "Quotation",
@@ -299,6 +305,37 @@ function book(lang) {
 </section>`;
 }
 
+// Edición digital: venta del PDF en Payhip. Solo enlaza al pago oficial; aquí no hay ningún archivo del libro.
+function digital(lang) {
+  const d = site.book.digital;
+  if (!d) return "";
+  const t = i18n[lang].digital;
+  const ext = `href="${esc(d.checkout)}" rel="noopener" target="_blank"`;
+  return `<section class="sec digital" id="${IDS[lang].digital}" data-key="digital" aria-labelledby="h-digital">
+  <div class="ed-sep" aria-hidden="true"><i></i><b></b><i></i></div>
+  <div class="ed">
+    <div class="ed-text">
+      <p class="label rise">${esc(t.label)}</p>
+      <h2 id="h-digital" class="rise"><cite>${esc(t.title)}</cite></h2>
+      <blockquote class="ed-quote rise"><p>${t.quote.map(esc).join("<br>")}</p></blockquote>
+      <ol class="ed-lines">${t.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
+      <p class="ed-desc rise">${esc(t.text)}</p>
+      <p class="ed-meta label rise">${esc(t.meta)}</p>
+      <p class="ed-price rise"><data value="${d.price}">${esc(t.price)}</data></p>
+      <p class="ed-buy rise"><a class="btn" ${ext}>${esc(t.cta)}</a></p>
+      <p class="ed-fine rise">${t.fine.map(esc).join("<br>")}</p>
+    </div>
+    <figure class="ed-qr">
+      <a class="qr-window" ${ext} aria-label="${esc(t.cta)}">
+        <svg class="qr-arch" viewBox="0 0 231 152" aria-hidden="true" focusable="false"><path class="arch-out" d="M0.5 152 V147 A150 150 0 0 1 115.5 1.14 A150 150 0 0 1 230.5 147 V152"/><path class="arch-in" d="M8.5 152 V147 A142 142 0 0 1 115.5 9.4 A142 142 0 0 1 222.5 147 V152"/><path class="arch-gem" d="M115.5 30 l4 7 -4 7 -4 -7 z"/></svg>
+        <span class="qr-plate">${qrSvg(d.checkout, t.qrLabel)}</span>
+      </a>
+      <figcaption>${esc(t.scan)}</figcaption>
+    </figure>
+  </div>
+</section>`;
+}
+
 function poemText(text) {
   return text
     .trim()
@@ -407,6 +444,7 @@ ${threshold(lang)}
 ${darkness(lang)}
 ${crow(lang)}
 ${book(lang)}
+${digital(lang)}
 ${poemsSection(lang)}
 ${next(lang)}
 ${author(lang)}

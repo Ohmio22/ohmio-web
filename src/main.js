@@ -408,8 +408,8 @@ function reveals() {
       setTimeout(() => el.classList.add("is-done"), 2800);
     }, { amount: 0.2 })
   );
-  document.querySelectorAll(".rise, .signature").forEach((el) => inView(el, () => el.classList.add("is-in"), { amount: 0.3 }));
-  document.querySelectorAll(".verses, .litany").forEach((list) => {
+  document.querySelectorAll(".rise, .signature, .ed-sep, .ed-qr").forEach((el) => inView(el, () => el.classList.add("is-in"), { amount: 0.3 }));
+  document.querySelectorAll(".verses, .litany, .ed-lines").forEach((list) => {
     const items = list.querySelectorAll("li");
     items.forEach((v) => (v.style.opacity = "0"));
     inView(list, () => {

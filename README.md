@@ -105,6 +105,14 @@ La web se genera así:
 - Datos estructurados: WebSite, ProfilePage, Person, Book y Quotation.
 - Además: `sitemap.xml` con imágenes, `robots.txt`, `404.html` y un manifiesto.
 
+## Edición digital (Payhip)
+
+- La sección «Edición digital» va justo después del libro (botón de Amazon intacto). Textos literales de Rubén en `content/i18n.mjs` (`digital`).
+- El botón y el QR llevan **solo** al pago oficial: `site.config.mjs` → `book.digital.checkout` (`https://payhip.com/buy?link=1K6G5`).
+- El QR es un SVG generado en local: `python art/make_qr.py "<enlace>"` (segno; comprueba la lectura con OpenCV). `build.mjs` se niega a construir si el QR no apunta exactamente al enlace configurado.
+- El QR va por encima del grano de película (z-index 61) para que nada se superponga al código; índice, barra y velo van por encima y llevan su propio grano.
+- **El PDF del libro nunca entra en este repositorio ni en la web.** Lo entrega Payhip tras el pago; no hay descargas por JavaScript, parámetros ni redirecciones.
+
 ## Publicación (GitHub Pages, gratis)
 
 La web está en **https://ohmio.ink** (con `www.ohmio.ink` redirigido allí),

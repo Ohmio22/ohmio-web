@@ -22,6 +22,15 @@ export default {
     cover: { front: "img/book/cubierta", back: "img/book/contraportada-600.webp", spine: "img/book/lomo.webp" },
     // Páginas interiores para «Hojear» (rutas dentro de src/, por ejemplo "img/book/pagina-1.webp").
     samples: [],
+    // Edición digital (PDF) vendida en Payhip. El botón y el QR usan SOLO el enlace directo de pago.
+    // El PDF del libro nunca se sube a este repositorio ni a la web: lo entrega Payhip tras el pago.
+    digital: {
+      checkout: "https://payhip.com/buy?link=1K6G5",
+      product: "https://payhip.com/b/1K6G5", // página del producto (referencia; no se enlaza)
+      price: 550,
+      currency: "PHP",
+      pages: 120,
+    },
   },
 
   // Redes y enlaces oficiales. Añade solo perfiles reales, por ejemplo:
