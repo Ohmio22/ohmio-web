@@ -2,8 +2,9 @@
 // PREVIEW=1 node build.mjs  -> muestra los avisos de material pendiente.
 // SITE_URL=https://midominio.com node build.mjs -> dominio para SEO.
 import { mkdir, rm, cp, writeFile, readFile } from "node:fs/promises";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createHash } from "node:crypto";
 import site from "./site.config.mjs";
 import i18n from "./content/i18n.mjs";
 import poems from "./content/poems.mjs";
@@ -13,6 +14,9 @@ const OUT = "dist";
 const PREVIEW = process.env.PREVIEW === "1";
 const URL_ROOT = site.url.replace(/\/$/, "");
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// Versión por contenido para que nadie vea HTML nuevo con CSS/JS viejos de la caché.
+const ver = (f) => createHash("sha1").update(readFileSync(f)).digest("hex").slice(0, 8);
+const V = { css: ver("src/styles.css"), js: ver("src/main.js") };
 
 const PAGES = {
   es: { path: "/", base: "" },
@@ -164,9 +168,9 @@ function head(lang) {
 <link rel="preload" href="${b}assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${b}assets/fonts/monsieur-la-doulaise-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" imagesrcset="${b}assets/img/raven/raven-rest-800.webp 800w, ${b}assets/img/raven/raven-rest-1280.webp 1280w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="${b}assets/styles.css">
+<link rel="stylesheet" href="${b}assets/styles.css?v=${V.css}">
 <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("intro");setTimeout(function(){if(!window.__ohmioIntro)d.classList.remove("intro")},2500)}})(document.documentElement)</script>
-<script type="module" src="${b}assets/main.js"></script>
+<script type="module" src="${b}assets/main.js?v=${V.js}"></script>
 <script type="application/ld+json">${jsonLd(lang)}</script>
 </head>`;
 }
@@ -467,7 +471,7 @@ function notFound() {
 <title>${esc(t.title)} | Ohmio</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v=${V.css}">
 </head>
 <body class="lost">
 <main class="sec">
