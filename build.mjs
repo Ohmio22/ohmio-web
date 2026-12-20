@@ -187,7 +187,7 @@ function header(lang) {
 <header class="bar">
   <a class="mark" href="#${id.home}" aria-label="Ohmio, ${esc(t.nav.home)}">Ohmio</a>
   <div class="bar-tools">
-    <button class="sound" type="button" aria-pressed="false" aria-label="${esc(t.hero.soundOn)}" data-on="${esc(t.hero.soundOn)}" data-off="${esc(t.hero.soundOff)}"${soundSamples(lang)}><span class="sound-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">${esc(t.hero.sound)}</span></button>
+    <span class="sound-wrap"><button class="sound" type="button" aria-pressed="false" aria-label="${esc(t.hero.soundOn)}" data-on="${esc(t.hero.soundOn)}" data-off="${esc(t.hero.soundOff)}"${soundSamples(lang)}><span class="sound-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">${esc(t.hero.sound)}</span></button><input class="sound-vol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="${esc(t.hero.volume)}" hidden></span>
     <a class="lang" href="${otherHref}" hreflang="${other}" lang="${other}" data-map='${esc(JSON.stringify(map))}'>${esc(t.otherLabel)}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-open="${esc(t.nav.open)}" data-close="${esc(t.nav.close)}">${esc(t.nav.open)}</button>
   </div>
@@ -309,11 +309,22 @@ function book(lang) {
 </section>`;
 }
 
-// Sonido (solo al pulsar «Sonido»): fondo en bucle y graznido alineado con el clip del cuervo.
-// Hechos con SoundCraft (ArtCraft); ver art/sound/. Se versionan por contenido como el CSS.
+// Sonido (solo al pulsar «Sonido»): «Vestigio» en bucle, la noche, y los graznidos y aleteos de los clips del cuervo.
+// Música de Suno; graznidos del National Park Service; efectos de SoundCraft. Ver art/sound/. Versionados por contenido.
 function soundSamples(lang) {
-  const files = { ambient: "media/sound/ambiente.mp3", caw: "media/sound/graznido.mp3" };
-  const urls = Object.fromEntries(Object.entries(files).filter(([, f]) => existsSync(`src/${f}`))
+  const files = {
+    music: "vestigio.mp3",
+    musicLite: "vestigio-ligera.mp3",
+    noche: "noche.mp3",
+    alas: "alas.mp3",
+    ajuste_a: "ajuste_a.mp3",
+    ajuste_b: "ajuste_b.mp3",
+    plumas_a: "plumas_a.mp3",
+    plumas_b: "plumas_b.mp3",
+    sacudida: "sacudida.mp3",
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`graznido${n}`, `graznido${n}.mp3`])),
+  };
+  const urls = Object.fromEntries(Object.entries(files).map(([n, f]) => [n, `media/sound/${f}`]).filter(([, f]) => existsSync(`src/${f}`))
     .map(([n, f]) => [n, `${PAGES[lang].base}assets/${f}?v=${ver(`src/${f}`)}`]));
   return Object.keys(urls).length ? ` data-samples="${esc(JSON.stringify(urls))}"` : "";
 }

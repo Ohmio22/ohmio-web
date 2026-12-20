@@ -15,73 +15,271 @@ const rand = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- Sonido (opcional, nunca automático) ---------- */
 
-// Todo el sonido está hecho con SoundCraft (ArtCraft), sin ruido sintetizado en el navegador:
-// - ambient: «Nocturno de la abadía», un bordón grave y una voz lenta, en bucle sin costura (0,5 s - 48,5 s);
-// - caw: el graznido, alineado con el clip caw (el segundo 0 del sonido es la primera imagen del clip).
+// Música: «Vestigio» (Suno), en bucle con un fundido de 6 s, así que no se acaba nunca.
+// Cuervo: graznidos reales del National Park Service (dominio público), con sala y ecualización en SoundCraft.
+// Alas, plumas, sacudida y noche: SoundCraft. Cada efecto empieza en la primera imagen de su clip y suena
+// desde el instante en que está el vídeo: el «craa» sale con el pico abierto y el aleteo con las alas.
+// Cómo se hicieron y sus niveles: art/sound/.
 const sound = (() => {
   const btn = document.querySelector(".sound");
-  const urls = btn?.dataset.samples ? JSON.parse(btn.dataset.samples) : {};
-  const LEVEL = { ambient: 0.6, caw: 0.9 };
-  let ctx, master, bed, on = false;
-  const samples = {};
+  const slider = document.querySelector(".sound-vol");
+  const files = btn?.dataset.samples ? JSON.parse(btn.dataset.samples) : {};
+  const dB = (v) => 10 ** (v / 20);
+  // Niveles de reproducción (dB) medidos en el master, con la música a -20 LUFS.
+  const LEVEL = { caw: -6, alas: -7.3, ajuste_a: -11.5, ajuste_b: -12, sacudida: -4.8, plumas_a: -7.9, plumas_b: -6.8, noche: -28.3 };
+  const GROUP = {
+    caw: [1, 2, 3, 4, 5, 6].map((n) => `graznido${n}`),
+    alas: ["alas"],
+    ajuste: ["ajuste_a", "ajuste_b"],
+    plumas: ["plumas_a", "plumas_b"],
+    sacudida: ["sacudida"],
+  };
+  const CHANNEL = { caw: "caws", alas: "wings", ajuste: "wings", plumas: "wings", sacudida: "wings" };
+  const LOOP = 278, XF = 6; // «Vestigio» dura 284 s: a los 278 s vuelve a empezar, fundiéndose durante 6 s.
+  const SLOTS = [33.5, 105.8, 171.5, 244.0]; // pasajes tranquilos de la música en los que grazna el cuervo
+  const BEAK = 0.48; // el primer «craa» llega 0,48 s después de empezar el clip
+  const KEY = "ohmio-sonido";
+  let prefs = {};
+  try {
+    prefs = JSON.parse(localStorage.getItem(KEY)) || {};
+  } catch {}
+  let vol = typeof prefs.vol === "number" ? Math.min(1, Math.max(0, prefs.vol)) : 0.6; // volumen inicial bajo
+  let on = false, ctx, master, duck, ch, ambient, hideT, offT;
+  let music = [], active = 0, crossing = false, heroIn = true, lastCaw = -1e9;
+  const buffers = {}, lastPick = {}, live = new Set();
+  const gain = () => vol * vol; // el oído percibe el volumen de forma logarítmica
 
-  function startBed() {
-    if (bed || !on || !samples.ambient) return;
-    bed = ctx.createBufferSource();
-    bed.buffer = samples.ambient;
-    bed.loop = true;
-    bed.loopStart = 0.5;
-    bed.loopEnd = Math.min(48.5, samples.ambient.duration);
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ on, vol }));
+    } catch {}
+  };
+  function ramp(param, value, tc) {
+    const t = ctx.currentTime;
+    param.cancelScheduledValues(t);
+    param.setValueAtTime(param.value, t);
+    param.setTargetAtTime(value, t, tc);
+  }
+
+  function player(src, loop, out) {
+    const a = new Audio();
+    a.preload = "auto";
+    a.loop = loop;
+    a.src = src;
     const g = ctx.createGain();
-    g.gain.value = LEVEL.ambient;
-    bed.connect(g).connect(master);
-    bed.start(0, 0.5);
+    ctx.createMediaElementSource(a).connect(g).connect(out);
+    return { a, g };
   }
 
   async function load(name, url) {
     try {
       const res = await fetch(url);
-      if (res.ok) samples[name] = await ctx.decodeAudioData(await res.arrayBuffer());
+      if (res.ok) buffers[name] = await ctx.decodeAudioData(await res.arrayBuffer());
     } catch {}
-    if (name === "ambient") startBed();
   }
 
-  async function start() {
-    if (!ctx) {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain();
-      master.gain.value = 0;
-      master.connect(ctx.destination);
-      for (const [n, u] of Object.entries(urls)) load(n, u);
+  function build() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+    // Canales separados: música, ambiente, graznidos y alas.
+    ch = Object.fromEntries(["music", "ambient", "caws", "wings"].map((n) => {
+      const g = ctx.createGain();
+      g.connect(master);
+      return [n, g];
+    }));
+    duck = ctx.createGain();
+    duck.connect(ch.music);
+    // En móviles o con ahorro de datos, la versión ligera de la música (2,6 MB en vez de 4 MB).
+    const light = matchMedia("(max-width: 48rem)").matches || conn.saveData;
+    const src = (light && files.musicLite) || files.music;
+    if (src) {
+      music = [player(src, false, duck), player(src, false, duck)];
+      music[1].g.gain.value = 0;
+      music.forEach((m) => {
+        m.a.addEventListener("timeupdate", loop);
+        m.a.addEventListener("ended", loop);
+      });
     }
-    await ctx.resume();
-    startBed();
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(0.8, ctx.currentTime, 0.8);
+    if (files.noche) {
+      ambient = player(files.noche, true, ch.ambient);
+      ambient.g.gain.value = dB(LEVEL.noche);
+    }
+    for (const [n, u] of Object.entries(files)) if (!/^(music|musicLite|noche)$/.test(n)) load(n, u);
+  }
+
+  // El bucle: a los 278 s empieza el otro reproductor desde el principio y los dos se funden 6 s (igual potencia).
+  function loop() {
+    const cur = music[active];
+    if (crossing || !on || (cur.a.currentTime < LOOP && !cur.a.ended)) return;
+    crossing = true;
+    const next = music[1 - active];
+    next.a.currentTime = 0;
+    next.a.play().catch(() => {});
+    const n = 64, up = new Float32Array(n), down = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (i / (n - 1)) * (Math.PI / 2);
+      up[i] = Math.sin(x);
+      down[i] = Math.cos(x);
+    }
+    const t = ctx.currentTime;
+    next.g.gain.cancelScheduledValues(t);
+    next.g.gain.setValueCurveAtTime(up, t, XF);
+    cur.g.gain.cancelScheduledValues(t);
+    cur.g.gain.setValueCurveAtTime(down, t, XF);
+    active = 1 - active;
+    setTimeout(endCross, (XF + 0.3) * 1000);
+  }
+  function endCross() {
+    if (!crossing) return;
+    const old = music[1 - active];
+    old.a.pause();
+    old.g.gain.cancelScheduledValues(ctx.currentTime);
+    old.g.gain.value = 0;
+    music[active].g.gain.cancelScheduledValues(ctx.currentTime);
+    music[active].g.gain.value = 1;
+    crossing = false;
+  }
+
+  function fadeOut(v, tc) {
+    ramp(v.g.gain, 0, tc);
+    try {
+      v.src.stop(ctx.currentTime + tc * 8);
+    } catch {}
+    live.delete(v);
+  }
+
+  // La música baja 2,5 dB mientras el cuervo grazna (los dos «craa» van de 0,4 s a 4,2 s del clip).
+  function duckFor(t0) {
+    const p = duck.gain, now = ctx.currentTime;
+    p.cancelScheduledValues(now);
+    p.setValueAtTime(p.value, now);
+    p.setTargetAtTime(dB(-2.5), Math.max(now, t0 + 0.4), 0.05);
+    p.setTargetAtTime(1, Math.max(now, t0 + 4.2), 0.5);
+  }
+
+  function start() {
+    if (!ctx) build();
+    clearTimeout(offT);
+    ctx.resume().catch(() => {});
+    // Dentro del gesto: así Safari deja sonar los dos reproductores, también el del bucle de dentro de 278 s.
+    if (music.length) {
+      music[active].a.play().catch(() => {});
+      const other = music[1 - active].a;
+      if (other.paused && !crossing) other.play().then(() => crossing || other.pause()).catch(() => {});
+    }
+    ambient?.a.play().catch(() => {});
+    ramp(master.gain, gain(), 0.8);
   }
   function stop() {
     if (!ctx) return;
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(0, ctx.currentTime, 0.3);
+    ramp(master.gain, 0, 0.3);
+    for (const v of [...live]) fadeOut(v, 0.2);
+    offT = setTimeout(() => {
+      if (on) return;
+      endCross();
+      music.forEach((m) => m.a.pause());
+      ambient?.a.pause();
+    }, 1500);
   }
-  btn?.addEventListener("click", () => {
-    on = !on;
+  function set(next) {
+    on = next;
     btn.setAttribute("aria-pressed", String(on));
     btn.setAttribute("aria-label", on ? btn.dataset.off : btn.dataset.on);
+    if (slider) slider.hidden = !on;
     on ? start() : stop();
+    save();
+  }
+
+  if (btn) {
+    btn.addEventListener("click", () => set(!on));
+    if (slider) {
+      slider.value = String(vol);
+      slider.addEventListener("input", () => {
+        vol = Number(slider.value);
+        if (ctx && on) ramp(master.gain, gain(), 0.05);
+        save();
+      });
+    }
+    // Si el visitante lo dejó encendido, vuelve con su primer clic o tecla en la página (nunca solo).
+    if (prefs.on) {
+      const resume = (e) => {
+        removeEventListener("pointerdown", resume, true);
+        removeEventListener("keydown", resume, true);
+        if (!on && !e.target.closest?.(".sound, .sound-vol")) set(true);
+      };
+      addEventListener("pointerdown", resume, true);
+      addEventListener("keydown", resume, true);
+    }
+  }
+
+  // Pestaña oculta: todo se apaga y se detiene; al volver, el sonido regresa poco a poco.
+  document.addEventListener("visibilitychange", () => {
+    if (!on || !ctx) return;
+    clearTimeout(hideT);
+    if (document.hidden) {
+      ramp(master.gain, 0, 0.15);
+      hideT = setTimeout(() => {
+        if (!document.hidden) return;
+        endCross();
+        music.forEach((m) => m.a.pause());
+        ambient?.a.pause();
+        ctx.suspend().catch(() => {});
+      }, 700);
+    } else {
+      ctx.resume().catch(() => {});
+      music[active]?.a.play().catch(() => {});
+      ambient?.a.play().catch(() => {});
+      ramp(master.gain, gain(), 1);
+    }
   });
+
+  const playing = () => on && ctx?.state === "running" && music.length > 0 && !music[active].a.paused && music[active].a.currentTime > 0;
+
   return {
-    // Suena desde `at` segundos: el momento del clip en que está el vídeo, para que el pico y el sonido coincidan.
-    play(name, at = 0) {
-      if (!on || !ctx || ctx.state !== "running" || !samples[name]) return;
+    // ¿Toca graznar? true si el pico del clip que empezará dentro de `startsIn` s cae en un pasaje tranquilo
+    // de la música (±3 s); false si suena la música y no toca; null si no hay música: el cuervo decide solo.
+    cawDue(startsIn) {
+      if (!playing()) return null;
+      if (ctx.currentTime - lastCaw < 30) return false;
+      const m = (music[active].a.currentTime + startsIn + BEAK) % LOOP;
+      return SLOTS.some((s) => {
+        const d = Math.abs(m - s);
+        return Math.min(d, LOOP - d) <= 3;
+      });
+    },
+    // Suena desde `at` segundos: el momento del clip en que está el vídeo. Nunca la misma grabación dos veces seguidas.
+    // keep: sigue sonando aunque el cuervo salga de la vista (las alas de «Entrar»).
+    play(kind, at = 0, keep = false) {
+      if (!on || !ctx || ctx.state !== "running" || !GROUP[kind]) return;
+      const list = GROUP[kind];
+      const opts = list.filter((n) => buffers[n] && (list.length < 2 || n !== lastPick[kind]));
+      if (!opts.length || (!heroIn && !keep)) return;
+      const name = opts[Math.floor(Math.random() * opts.length)];
+      const buf = buffers[name];
       const offset = at + (ctx.outputLatency || ctx.baseLatency || 0);
-      if (offset >= samples[name].duration) return;
-      const src = ctx.createBufferSource();
-      const g = ctx.createGain();
-      g.gain.value = LEVEL[name] ?? 0.8;
-      src.buffer = samples[name];
-      src.connect(g).connect(master);
+      if (offset >= buf.duration) return;
+      lastPick[kind] = name;
+      const chan = CHANNEL[kind];
+      for (const v of [...live]) if (v.chan === chan) fadeOut(v, 0.06); // sin sonidos duplicados
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = buf;
+      g.gain.value = dB(LEVEL[name] ?? LEVEL[kind]);
+      src.connect(g).connect(ch[chan]);
+      const v = { src, g, chan, keep };
+      live.add(v);
+      src.onended = () => live.delete(v);
       src.start(0, offset);
+      if (kind === "caw") {
+        lastCaw = ctx.currentTime;
+        duckFor(ctx.currentTime - offset);
+      }
+    },
+    // Fuera del cuervo (al bajar por la página) sus sonidos se apagan; la música y la noche siguen.
+    hero(visible) {
+      heroIn = visible;
+      if (!visible && ctx) for (const v of [...live]) if (!v.keep) fadeOut(v, 0.35);
     },
   };
 })();
@@ -96,10 +294,10 @@ const BEHAVIOUR = {
   tilt_a: { w: 2, cd: 12, curious: true },
   tilt_b: { w: 1.5, cd: 14, curious: true },
   look_around: { w: 1.3, cd: 16, curious: true },
-  feathers: { w: 1.4, cd: 14 },
+  feathers: { w: 1.4, cd: 14, sound: "plumas" },
   tail: { w: 1, cd: 16 },
-  wing_adjust: { w: 0.8, cd: 28 },
-  shake: { w: 0.5, cd: 45 },
+  wing_adjust: { w: 0.8, cd: 28, sound: "ajuste" },
+  shake: { w: 0.5, cd: 45, sound: "sacudida" },
   caw: { w: 0.45, cd: 40, sound: "caw" },
   flap: { w: 0.3, cd: 60 },
 };
@@ -120,17 +318,21 @@ function raven() {
   const last = {};
   let near = 0;
 
-  function choose() {
+  // startsIn: segundos que faltan para que empiece el clip elegido.
+  function choose(startsIn = 0) {
     if (special) {
       const s = special;
       special = null;
       return s;
     }
+    // Con la música sonando, el cuervo grazna en los pasajes tranquilos de «Vestigio», y solo entonces.
+    const due = clips.includes("caw") ? sound.cawDue(startsIn) : null;
+    if (due) return "caw";
     const pAction = Math.min(0.85, 0.22 + idleRuns * 0.2);
     if (Math.random() > pAction) return "idle_breath";
     const now = performance.now() / 1000;
     const curious = near && now - near > 1.2;
-    const pool = Object.entries(BEHAVIOUR).filter(([n, b]) => clips.includes(n) && n !== playing && now - (last[n] ?? -1e9) > b.cd);
+    const pool = Object.entries(BEHAVIOUR).filter(([n, b]) => clips.includes(n) && n !== playing && now - (last[n] ?? -1e9) > b.cd && !(n === "caw" && due === false));
     if (!pool.length) return "idle_breath";
     const total = pool.reduce((t, [, b]) => t + b.w * (curious && b.curious ? 2.2 : 1), 0);
     let r = Math.random() * total;
@@ -140,6 +342,8 @@ function raven() {
     }
     return pool[0][0];
   }
+
+  const left = () => Math.max(0, (cur.duration || 4) - cur.currentTime);
 
   function prepare(name) {
     queued = name;
@@ -168,7 +372,7 @@ function raven() {
     last[name] = performance.now() / 1000;
     idleRuns = name === "idle_breath" ? idleRuns + 1 : 0;
     if (BEHAVIOUR[name]?.sound) sound.play(BEHAVIOUR[name].sound, cur.currentTime);
-    prepare(choose());
+    prepare(choose(left()));
   }
 
   [a, b].forEach((v) =>
@@ -190,6 +394,7 @@ function raven() {
   // Pausa cuando nadie lo mira: fuera de pantalla o con la pestaña oculta.
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
+    sound.hero(visible);
     if (!started) return;
     if (visible && cur.paused && !cur.ended) cur.play().catch(() => {});
     else if (visible && cur.ended) swap();
@@ -234,7 +439,7 @@ function raven() {
       lastLook = now;
       still_ms = -20000;
       special = "look_visitor";
-      prepare(choose());
+      prepare(choose(left()));
     }
   }, tick);
   addEventListener("scroll", () => (still_ms = 0), { passive: true });
@@ -251,7 +456,7 @@ function raven() {
       cur.classList.add("is-on");
       playing = "idle_breath";
       started = true;
-      prepare(choose());
+      prepare(choose(left()));
     },
     // «Entrar»: despliega las alas; la pantalla se oscurece bajo ellas.
     // Devuelve el vídeo de las alas, o null si no llega a tiempo (entonces solo cae el velo).
@@ -276,6 +481,7 @@ function raven() {
       cur.pause();
       [cur, nxt] = [nxt, cur];
       playing = "spread";
+      sound.play("alas", cur.currentTime, true);
       return cur;
     },
   };

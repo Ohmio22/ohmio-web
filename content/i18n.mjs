@@ -36,8 +36,9 @@ export default {
       sign: "Ohmio",
       scroll: "Entrar",
       sound: "Sonido",
-      soundOn: "Activar el sonido ambiente",
-      soundOff: "Silenciar el sonido ambiente",
+      soundOn: "Activar el sonido",
+      soundOff: "Silenciar el sonido",
+      volume: "Volumen",
     },
     threshold: {
       title: "Ohmio",
@@ -200,8 +201,9 @@ export default {
       sign: "Ohmio",
       scroll: "Enter",
       sound: "Sound",
-      soundOn: "Turn on ambient sound",
-      soundOff: "Mute ambient sound",
+      soundOn: "Turn on sound",
+      soundOff: "Mute sound",
+      volume: "Volume",
     },
     threshold: {
       title: "Ohmio",
