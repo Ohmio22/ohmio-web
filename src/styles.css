@@ -1477,6 +1477,20 @@ cite {
   letter-spacing: 0.02em;
   color: var(--oro);
 }
+.ed-price .cur {
+  font-size: 0.5em;
+  letter-spacing: 0.06em;
+  vertical-align: 0.42em;
+  margin-right: 0.12em;
+  color: color-mix(in srgb, var(--oro) 78%, var(--ceniza));
+}
+.ed-price-note {
+  max-width: 30em;
+  margin: 0.5rem 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ceniza);
+}
 .ed-buy {
   margin: 1.6rem 0 1.4rem;
 }

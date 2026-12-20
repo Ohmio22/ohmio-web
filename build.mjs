@@ -325,7 +325,10 @@ function digital(lang) {
       <ol class="ed-lines">${t.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
       <p class="ed-desc rise">${esc(t.text)}</p>
       <p class="ed-meta label rise">${esc(t.meta)}</p>
-      <p class="ed-price rise"><data value="${d.price}">${esc(t.price)}</data></p>
+      ${d.usd
+        ? `<p class="ed-price rise"><data value="${d.usd.toFixed(2)}">${esc(t.usd).replace(/^(≈\s*US\$\s*)/, '<span class="cur">$1</span>')}</data></p>
+      <p class="ed-price-note rise">${esc(t.priceNote)}</p>`
+        : `<p class="ed-price rise"><data value="${d.price}">${esc(t.price)}</data></p>`}
       <p class="ed-buy rise"><a class="btn" ${ext}>${esc(t.cta)}</a></p>
       <p class="ed-fine rise">${t.fine.map(esc).join("<br>")}</p>
     </div>

@@ -29,6 +29,9 @@ export default {
       product: "https://payhip.com/b/1K6G5", // página del producto (referencia; no se enlaza)
       price: 550,
       currency: "PHP",
+      // Precio que se muestra en dólares, orientativo: Payhip cobra en pesos (₱550).
+      // Cambio usado: ₱64,075 por dólar (cierre del 11-12-2026) → 550 / 64,075 = 8,58 → 8,60.
+      usd: 8.6,
       pages: 120,
     },
   },
