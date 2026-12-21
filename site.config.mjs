@@ -41,5 +41,5 @@ export default {
   social: [],
 
   // Correo público de contacto (opcional). Déjalo en null para no mostrarlo.
-  email: null,
+  email: "rubenlpalacio@gmail.com",
 };
