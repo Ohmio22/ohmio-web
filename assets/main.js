@@ -13,7 +13,7 @@ const hero = document.querySelector(".hero");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const rand = (a, b) => a + Math.random() * (b - a);
 
-/* ---------- Sonido (opcional, nunca automático) ---------- */
+/* ---------- Sonido (por defecto, con el botón para silenciarlo) ---------- */
 
 // Música: «Vestigio» (Suno), en bucle con un fundido de 6 s, así que no se acaba nunca.
 // Cuervo: graznidos reales del National Park Service (dominio público), con sala y ecualización en SoundCraft.
@@ -44,7 +44,7 @@ const sound = (() => {
     prefs = JSON.parse(localStorage.getItem(KEY)) || {};
   } catch {}
   let vol = typeof prefs.vol === "number" ? Math.min(1, Math.max(0, prefs.vol)) : 0.6; // volumen inicial bajo
-  let on = false, ctx, master, duck, ch, ambient, hideT, offT;
+  let on = false, ctx, master, duck, ch, ambient, hideT, offT, fetched = false, awake = false;
   let music = [], active = 0, crossing = false, heroIn = true, lastCaw = -1e9;
   const buffers = {}, lastPick = {}, live = new Set();
   const gain = () => vol * vol; // el oído percibe el volumen de forma logarítmica
@@ -78,7 +78,10 @@ const sound = (() => {
     } catch {}
   }
 
-  function build() {
+  // El contexto, los canales y los efectos cortos (graznidos, alas): se preparan al abrir la página,
+  // así ya están listos en el primer gesto del visitante (por ejemplo las alas de «Entrar»).
+  function setup() {
+    if (ctx) return;
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain();
     master.gain.value = 0;
@@ -91,6 +94,15 @@ const sound = (() => {
     }));
     duck = ctx.createGain();
     duck.connect(ch.music);
+  }
+  function fetchAll() {
+    if (fetched) return;
+    fetched = true;
+    for (const [n, u] of Object.entries(files)) if (!/^(music|musicLite|noche)$/.test(n)) load(n, u);
+  }
+  // La música y la noche solo empiezan a descargarse cuando van a sonar.
+  function players() {
+    if (music.length) return;
     // En móviles o con ahorro de datos, la versión ligera de la música (2,6 MB en vez de 4 MB).
     const light = matchMedia("(max-width: 48rem)").matches || conn.saveData;
     const src = (light && files.musicLite) || files.music;
@@ -100,13 +112,13 @@ const sound = (() => {
       music.forEach((m) => {
         m.a.addEventListener("timeupdate", loop);
         m.a.addEventListener("ended", loop);
+        m.a.addEventListener("playing", () => (awake = ctx.state === "running"));
       });
     }
     if (files.noche) {
       ambient = player(files.noche, true, ch.ambient);
       ambient.g.gain.value = dB(LEVEL.noche);
     }
-    for (const [n, u] of Object.entries(files)) if (!/^(music|musicLite|noche)$/.test(n)) load(n, u);
   }
 
   // El bucle: a los 278 s empieza el otro reproductor desde el principio y los dos se funden 6 s (igual potencia).
@@ -160,7 +172,9 @@ const sound = (() => {
   }
 
   function start() {
-    if (!ctx) build();
+    setup();
+    fetchAll();
+    players();
     clearTimeout(offT);
     ctx.resume().catch(() => {});
     // Dentro del gesto: así Safari deja sonar los dos reproductores, también el del bucle de dentro de 278 s.
@@ -183,13 +197,26 @@ const sound = (() => {
       ambient?.a.pause();
     }, 1500);
   }
-  function set(next) {
-    on = next;
+  function show() {
     btn.setAttribute("aria-pressed", String(on));
     btn.setAttribute("aria-label", on ? btn.dataset.off : btn.dataset.on);
     if (slider) slider.hidden = !on;
+  }
+  function set(next) {
+    on = next;
+    show();
     on ? start() : stop();
     save();
+  }
+
+  // La página entra con sonido; el botón lo silencia, y si el visitante lo silenció, vuelve callada.
+  // Los navegadores no dejan sonar nada hasta que el visitante toca la página (un clic, un toque o una tecla;
+  // desplazarse no cuenta): si no lo permiten al abrir, el sonido arranca en ese primer gesto.
+  const GESTURES = ["pointerdown", "pointerup", "touchend", "keydown", "click"];
+  function wake(e) {
+    if (awake) return GESTURES.forEach((g) => removeEventListener(g, wake, true));
+    if (!on || e.target.closest?.(".sound, .sound-vol")) return; // el botón decide por sí mismo
+    start();
   }
 
   if (btn) {
@@ -202,15 +229,15 @@ const sound = (() => {
         save();
       });
     }
-    // Si el visitante lo dejó encendido, vuelve con su primer clic o tecla en la página (nunca solo).
-    if (prefs.on) {
-      const resume = (e) => {
-        removeEventListener("pointerdown", resume, true);
-        removeEventListener("keydown", resume, true);
-        if (!on && !e.target.closest?.(".sound, .sound-vol")) set(true);
-      };
-      addEventListener("pointerdown", resume, true);
-      addEventListener("keydown", resume, true);
+    on = prefs.on !== false;
+    show();
+    if (on) {
+      setup();
+      GESTURES.forEach((g) => addEventListener(g, wake, true));
+      // Si el navegador ya lo permite (por ejemplo, al volver de la otra lengua), suena al momento.
+      ctx.addEventListener("statechange", () => ctx.state === "running" && on && !music.length && start());
+      if (ctx.state === "running") start();
+      else setTimeout(fetchAll, 1500);
     }
   }
 
