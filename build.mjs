@@ -393,7 +393,7 @@ function poemsSection(lang) {
       </article>`
       )
       .join("");
-    body = `<div class="reader"><nav aria-label="${esc(t.list)}"><ol class="poem-list">${list}</ol></nav><div class="poem-stage">${arts}</div></div>`;
+    body = `<div class="reader"><nav aria-label="${esc(t.list)}"><ol class="poem-list">${list}</ol></nav><div class="poem-stage">${arts}<p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank">${esc(t.emptyCta)}</a></p></div></div>`;
   }
   return `<section class="sec poems" id="${IDS[lang].poems}" data-key="poems" aria-labelledby="h-poems">
   <h2 id="h-poems">${esc(t.title)}</h2>

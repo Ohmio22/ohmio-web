@@ -156,7 +156,7 @@ export default {
     contact: {
       title: "Enlaces",
       amazon: "El llanto del Cuervo en Amazon",
-      email: "Escribir un correo",
+      email: "Contacto de autor · rubenlpalacio@gmail.com",
       todo: "Pendiente de material: perfiles oficiales en redes sociales, un correo de contacto y, si quieres la sección «Escucha mis composiciones», los archivos de audio o los enlaces.",
     },
     footer: {
@@ -322,7 +322,7 @@ export default {
     contact: {
       title: "Links",
       amazon: "El llanto del Cuervo on Amazon",
-      email: "Send an email",
+      email: "Author contact · rubenlpalacio@gmail.com",
       todo: "Material needed: official social media profiles, a contact email and, for a “Listen to my compositions” section, the audio files or links.",
     },
     footer: {

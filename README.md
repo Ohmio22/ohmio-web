@@ -143,6 +143,6 @@ servida por GitHub Pages desde la rama `gh-pages` de este repositorio.
   público, si se quiere sustituir el graznido sintetizado.
 - Dos a cuatro páginas interiores del libro para el botón «Hojear»
   (`site.config.mjs`, `book.samples`).
-- Poemas en español e inglés, enlaces a redes y correo de contacto.
+- Enlaces a redes. (Poemas publicados: «Caída», «Reflejo» y «Proscrito».)
 - Páginas, ISBN y formatos del libro.
 - Revisión de la traducción inglesa.
