@@ -126,13 +126,16 @@ La web se genera así:
 ## Privacidad y estadísticas
 
 - Política de privacidad en `/privacidad/` y `/en/privacy/` (textos en `content/i18n.mjs`, `privacy`).
-- Estadísticas sin cookies con GoatCounter: se activan poniendo el código de la cuenta en
-  `site.config.mjs` → `goatcounter`. Con `null` no se mide nada y la política omite ese apartado.
-- `src/vendor/goatcounter-count.js` es el `count.js` oficial (licencia ISC), servido desde esta web.
-- Los enlaces de compra cuentan sus clics como eventos: `compra-amazon-libro`, `compra-amazon-poemas`,
-  `compra-amazon-enlaces`, `compra-payhip-boton` y `compra-payhip-qr`, con `-es` o `-en` al final.
-  Quien escanea el QR con otro dispositivo no pasa por la web y no se cuenta.
-- Para no contar las visitas propias, abre una vez `https://ohmio.ink/#toggle-goatcounter` en cada navegador.
+- Estadísticas propias sin cookies: `src/stats.js` envía cada visita y cada clic de compra a una
+  aplicación web de Google Apps Script (`analytics/Codigo.gs`), que los anota en una hoja de cálculo
+  privada de Rubén. La hoja «Resumen» se rehace al abrirla.
+- Se activan con `site.config.mjs` → `stats` (la dirección `/exec`). Con `null` no se mide nada y la
+  política omite ese apartado.
+- Si cambias `Codigo.gs`, pégalo en la hoja (Extensiones → Apps Script) y publica una **versión nueva**
+  de la misma implementación, para conservar la dirección.
+- Quien escanea el QR con otro dispositivo no pasa por la web y no se cuenta.
+- Para no contar las visitas propias, abre una vez `https://ohmio.ink/#no-contar` en cada navegador
+  (`#contar` lo deshace).
 
 ## Publicación (GitHub Pages, gratis)
 

@@ -175,9 +175,9 @@ export default {
       sections: [
         { h: "Quién es el responsable", p: ["Rubén López Palacio (Ohmio), autor de esta web. Para cualquier duda sobre privacidad, escribe a {email}."] },
         { h: "Estadísticas de visitas", analytics: true, p: [
-          "Para saber cuánta gente visita la web uso GoatCounter, un servicio de estadísticas sin cookies con servidores en Alemania y Finlandia. Cuenta las páginas vistas, la web desde la que llegas, el navegador, el sistema operativo, el idioma, el tamaño de pantalla y el país. También cuenta los clics en los enlaces de compra de Amazon y Payhip.",
-          "GoatCounter no guarda tu dirección IP. La usa para deducir el país y la conserva en memoria, junto con el tipo de navegador, un máximo de ocho horas para no contar dos veces la misma visita. Yo solo veo totales y no puedo saber quién eres.",
-          "La base legal es el interés legítimo en conocer, de forma agregada, si la web se visita. Más información en la {goatcounter}.",
+          "Para saber cuánta gente visita la web hago un recuento propio, sin cookies. Por cada visita se anotan la fecha y la hora, la página de entrada, la web desde la que llegas, la zona horaria (para saber el país aproximado), el idioma y si usas móvil u ordenador. También se cuentan los clics en los enlaces de compra de Amazon y Payhip.",
+          "Esos datos se guardan en una hoja de cálculo privada de Google. No incluyen tu dirección IP, tu nombre ni ningún identificador, así que no puedo saber quién eres ni reconocerte si vuelves. Google recibe tu dirección IP al transmitirse el recuento, como en cualquier conexión a internet, y la trata según su {google}.",
+          "La base legal es el interés legítimo en saber si la web se visita y si los enlaces de compra se usan.",
         ] },
         { h: "Lo que se guarda en tu navegador", p: ["Si cambias el sonido o el volumen, tu navegador recuerda esa preferencia (almacenamiento local). No sale de tu dispositivo y puedes borrarla desde los ajustes del navegador."] },
         { h: "Alojamiento", p: ["La web está alojada en GitHub Pages. GitHub registra la dirección IP de los visitantes por motivos de seguridad; lo explica en su {github}. Yo no tengo acceso a esos registros."] },
@@ -186,7 +186,7 @@ export default {
         { h: "Tus derechos", p: ["Puedes pedirme acceso a tus datos personales, su rectificación o su supresión, u oponerte a su uso, escribiendo a {email}. Si vives en la Unión Europea, también puedes reclamar ante la autoridad de protección de datos de tu país; en España es la {aepd}."] },
       ],
       links: {
-        goatcounter: "política de privacidad de GoatCounter",
+        google: "política de privacidad",
         github: "declaración de privacidad",
         amazon: "política de privacidad de Amazon",
         payhip: "de Payhip",
@@ -370,9 +370,9 @@ export default {
       sections: [
         { h: "Who is responsible", p: ["Rubén López Palacio (Ohmio), the author of this website. For any privacy question, write to {email}."] },
         { h: "Visitor statistics", analytics: true, p: [
-          "To know how many people visit the website I use GoatCounter, a cookie-free statistics service with servers in Germany and Finland. It counts pages viewed, the site you came from, browser, operating system, language, screen size and country. It also counts clicks on the Amazon and Payhip purchase links.",
-          "GoatCounter doesn’t store your IP address. It uses it to work out the country and keeps it in memory, together with the browser type, for up to eight hours so the same visit isn’t counted twice. I only see totals and can’t tell who you are.",
-          "The legal basis is the legitimate interest in knowing, in aggregate, whether the website is visited. More information in {goatcounter}.",
+          "To know how many people visit the website I keep my own count, without cookies. Each visit records the date and time, the page you arrive on, the site you came from, your time zone (to estimate the country), your language and whether you use a phone or a computer. Clicks on the Amazon and Payhip purchase links are counted too.",
+          "That data is kept in a private Google spreadsheet. It doesn’t include your IP address, your name or any identifier, so I can’t tell who you are or recognise you if you come back. Google receives your IP address when the count is sent, as with any internet connection, and handles it under its {google}.",
+          "The legal basis is the legitimate interest in knowing whether the website is visited and the purchase links are used.",
         ] },
         { h: "What is stored in your browser", p: ["If you change the sound or the volume, your browser remembers that preference (local storage). It never leaves your device, and you can delete it in your browser settings."] },
         { h: "Hosting", p: ["The website is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security purposes, as explained in its {github}. I have no access to those logs."] },
@@ -381,7 +381,7 @@ export default {
         { h: "Your rights", p: ["You can ask me for access to your personal data, or for it to be corrected or deleted, or object to its use, by writing to {email}. If you live in the European Union, you can also complain to your country’s data protection authority; in Spain it is the {aepd}."] },
       ],
       links: {
-        goatcounter: "GoatCounter’s privacy policy",
+        google: "privacy policy",
         github: "privacy statement",
         amazon: "Amazon’s privacy policy",
         payhip: "Payhip’s",

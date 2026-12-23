@@ -62,14 +62,11 @@ const esc = (s) =>
 const todo = (text) => (PREVIEW && text ? `<p class="todo">${esc(text)}</p>` : "");
 const abs = (lang) => URL_ROOT + PAGES[lang].path;
 
-// Estadísticas (GoatCounter). El script se sirve desde esta web; solo el recuento sale hacia el servicio.
-const COUNT_JS = "src/vendor/goatcounter-count.js";
+// Estadísticas propias (src/stats.js): visitas y clics de compra, sin cookies.
 const counter = (base) =>
-  site.goatcounter && !PREVIEW
-    ? `\n<script async src="${base}assets/vendor/goatcounter-count.js?v=${ver(COUNT_JS)}" data-goatcounter="https://${site.goatcounter}.goatcounter.com/count"></script>`
-    : "";
-// Marca un enlace de compra para contar sus clics como evento: "compra-amazon-libro-es".
-const track = (lang, name) => ` data-goatcounter-click="compra-${name}-${lang}" data-goatcounter-title="Clic: ${name} (${lang})"`;
+  site.stats && !PREVIEW ? `\n<script defer src="${base}assets/stats.js?v=${ver("src/stats.js")}" data-url="${esc(site.stats)}"></script>` : "";
+// Marca un enlace de compra para contar sus clics.
+const track = (name) => ` data-compra="${name}"`;
 
 const citeBook = (html) => html.replaceAll(esc(site.book.title), `<cite>${esc(site.book.title)}</cite>`);
 
@@ -315,7 +312,7 @@ function book(lang) {
     <div>
       <h2 id="h-book"><cite>${esc(t.title)}</cite></h2>
       <p class="book-meta label">${esc(t.kind)}</p>
-      <p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track(lang, "amazon-libro")}>${esc(t.buy)}</a></p>
+      <p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track("amazon-libro")}>${esc(t.buy)}</a></p>
       ${todo(t.todo)}
       ${samples.length ? "" : todo(t.samplesTodo)}
     </div>
@@ -365,11 +362,11 @@ function digital(lang) {
         ? `<p class="ed-price rise"><data value="${d.usd.toFixed(2)}">${esc(t.usd).replace(/^(≈\s*US\$\s*)/, '<span class="cur">$1</span>')}</data></p>
       <p class="ed-price-note rise">${esc(t.priceNote)}</p>`
         : `<p class="ed-price rise"><data value="${d.price}">${esc(t.price)}</data></p>`}
-      <p class="ed-buy rise"><a class="btn" ${ext}${track(lang, "payhip-boton")}>${esc(t.cta)}</a></p>
+      <p class="ed-buy rise"><a class="btn" ${ext}${track("payhip-boton")}>${esc(t.cta)}</a></p>
       <p class="ed-fine rise">${t.fine.map(esc).join("<br>")}</p>
     </div>
     <figure class="ed-qr">
-      <a class="qr-window" ${ext}${track(lang, "payhip-qr")} aria-label="${esc(t.cta)}">
+      <a class="qr-window" ${ext}${track("payhip-qr")} aria-label="${esc(t.cta)}">
         <svg class="qr-arch" viewBox="0 0 231 152" aria-hidden="true" focusable="false"><path class="arch-out" d="M0.5 152 V147 A150 150 0 0 1 115.5 1.14 A150 150 0 0 1 230.5 147 V152"/><path class="arch-in" d="M8.5 152 V147 A142 142 0 0 1 115.5 9.4 A142 142 0 0 1 222.5 147 V152"/><path class="arch-gem" d="M115.5 30 l4 7 -4 7 -4 -7 z"/></svg>
         <span class="qr-plate">${qrSvg(d.checkout, t.qrLabel)}</span>
       </a>
@@ -394,7 +391,7 @@ function poemsSection(lang) {
   if (!poems.length) {
     body = `<div class="poems-empty">
       <p>${citeBook(esc(t.empty))}</p>
-      <p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track(lang, "amazon-poemas")}>${esc(t.emptyCta)}</a></p>
+      <p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track("amazon-poemas")}>${esc(t.emptyCta)}</a></p>
     </div>`;
   } else {
     const list = poems
@@ -409,7 +406,7 @@ function poemsSection(lang) {
       </article>`
       )
       .join("");
-    body = `<div class="reader"><nav aria-label="${esc(t.list)}"><ol class="poem-list">${list}</ol></nav><div class="poem-stage">${arts}<p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track(lang, "amazon-poemas")}>${esc(t.emptyCta)}</a></p></div></div>`;
+    body = `<div class="reader"><nav aria-label="${esc(t.list)}"><ol class="poem-list">${list}</ol></nav><div class="poem-stage">${arts}<p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track("amazon-poemas")}>${esc(t.emptyCta)}</a></p></div></div>`;
   }
   return `<section class="sec poems" id="${IDS[lang].poems}" data-key="poems" aria-labelledby="h-poems">
   <h2 id="h-poems">${esc(t.title)}</h2>
@@ -452,7 +449,7 @@ function reader(lang) {
   const t = i18n[lang].reader;
   const c = i18n[lang].contact;
   const links = [
-    `<li><a href="${site.book.amazon}" rel="noopener" target="_blank"${track(lang, "amazon-enlaces")}>${esc(c.amazon)}</a></li>`,
+    `<li><a href="${site.book.amazon}" rel="noopener" target="_blank"${track("amazon-enlaces")}>${esc(c.amazon)}</a></li>`,
     ...site.social.map((s) => `<li><a href="${esc(s.url)}" rel="me noopener" target="_blank">${esc(s.name)}</a></li>`),
     ...(site.email ? [`<li><a href="mailto:${esc(site.email)}">${esc(c.email)}</a></li>`] : []),
   ].join("");
@@ -502,7 +499,7 @@ ${footer(lang)}
 }
 
 const EXTERNAL = {
-  goatcounter: "https://www.goatcounter.com/privacy",
+  google: "https://policies.google.com/privacy",
   github: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
   amazon: "https://www.amazon.com/gp/help/customer/display.html?nodeId=468496",
   payhip: "https://payhip.com/privacy",
@@ -520,7 +517,7 @@ function privacyPage(lang) {
       .replaceAll("{email}", `<a href="mailto:${mail}">${mail}</a>`)
       .replace(/\{(\w+)\}/g, (_, k) => `<a href="${EXTERNAL[k]}" rel="noopener" target="_blank">${esc(t.links[k])}</a>`);
   const sections = t.sections
-    .filter((s) => !s.analytics || site.goatcounter)
+    .filter((s) => !s.analytics || site.stats)
     .map((s) => `<h2>${esc(s.h)}</h2>\n${s.p.map((p) => `    <p>${fill(p)}</p>`).join("\n")}`)
     .join("\n    ");
   return `<!doctype html>
