@@ -29,6 +29,12 @@ const IDS = {
   en: { home: "home", threshold: "ohmio", darkness: "darkness", crow: "crow", book: "book", digital: "digital-edition", poems: "poems", next: "coming-next", author: "author", reader: "to-the-reader" },
 };
 
+// Política de privacidad: ruta pública y prefijo hasta la raíz.
+const PRIVACY = {
+  es: { path: "/privacidad/", base: "../" },
+  en: { path: "/en/privacy/", base: "../../" },
+};
+
 // Ilustraciones (generadas con FLUX.2 klein, en src/img/art/, tamaños 800/1280/1920).
 const ART = {
   raven: { file: "raven-rest", w: 1280, h: 704, dir: "raven" },
@@ -55,6 +61,16 @@ const esc = (s) =>
 
 const todo = (text) => (PREVIEW && text ? `<p class="todo">${esc(text)}</p>` : "");
 const abs = (lang) => URL_ROOT + PAGES[lang].path;
+
+// Estadísticas (GoatCounter). El script se sirve desde esta web; solo el recuento sale hacia el servicio.
+const COUNT_JS = "src/vendor/goatcounter-count.js";
+const counter = (base) =>
+  site.goatcounter && !PREVIEW
+    ? `\n<script async src="${base}assets/vendor/goatcounter-count.js?v=${ver(COUNT_JS)}" data-goatcounter="https://${site.goatcounter}.goatcounter.com/count"></script>`
+    : "";
+// Marca un enlace de compra para contar sus clics como evento: "compra-amazon-libro-es".
+const track = (lang, name) => ` data-goatcounter-click="compra-${name}-${lang}" data-goatcounter-title="Clic: ${name} (${lang})"`;
+
 const citeBook = (html) => html.replaceAll(esc(site.book.title), `<cite>${esc(site.book.title)}</cite>`);
 
 // Plumas suspendidas (se quedan por decisión de Ohmio).
@@ -171,7 +187,7 @@ function head(lang) {
 <link rel="stylesheet" href="${b}assets/styles.css?v=${V.css}">
 <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("intro");setTimeout(function(){if(!window.__ohmioIntro)d.classList.remove("intro")},2500)}})(document.documentElement)</script>
 <script type="module" src="${b}assets/main.js?v=${V.js}"></script>
-<script type="application/ld+json">${jsonLd(lang)}</script>
+<script type="application/ld+json">${jsonLd(lang)}</script>${counter(b)}
 </head>`;
 }
 
@@ -299,7 +315,7 @@ function book(lang) {
     <div>
       <h2 id="h-book"><cite>${esc(t.title)}</cite></h2>
       <p class="book-meta label">${esc(t.kind)}</p>
-      <p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank">${esc(t.buy)}</a></p>
+      <p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track(lang, "amazon-libro")}>${esc(t.buy)}</a></p>
       ${todo(t.todo)}
       ${samples.length ? "" : todo(t.samplesTodo)}
     </div>
@@ -349,11 +365,11 @@ function digital(lang) {
         ? `<p class="ed-price rise"><data value="${d.usd.toFixed(2)}">${esc(t.usd).replace(/^(≈\s*US\$\s*)/, '<span class="cur">$1</span>')}</data></p>
       <p class="ed-price-note rise">${esc(t.priceNote)}</p>`
         : `<p class="ed-price rise"><data value="${d.price}">${esc(t.price)}</data></p>`}
-      <p class="ed-buy rise"><a class="btn" ${ext}>${esc(t.cta)}</a></p>
+      <p class="ed-buy rise"><a class="btn" ${ext}${track(lang, "payhip-boton")}>${esc(t.cta)}</a></p>
       <p class="ed-fine rise">${t.fine.map(esc).join("<br>")}</p>
     </div>
     <figure class="ed-qr">
-      <a class="qr-window" ${ext} aria-label="${esc(t.cta)}">
+      <a class="qr-window" ${ext}${track(lang, "payhip-qr")} aria-label="${esc(t.cta)}">
         <svg class="qr-arch" viewBox="0 0 231 152" aria-hidden="true" focusable="false"><path class="arch-out" d="M0.5 152 V147 A150 150 0 0 1 115.5 1.14 A150 150 0 0 1 230.5 147 V152"/><path class="arch-in" d="M8.5 152 V147 A142 142 0 0 1 115.5 9.4 A142 142 0 0 1 222.5 147 V152"/><path class="arch-gem" d="M115.5 30 l4 7 -4 7 -4 -7 z"/></svg>
         <span class="qr-plate">${qrSvg(d.checkout, t.qrLabel)}</span>
       </a>
@@ -378,7 +394,7 @@ function poemsSection(lang) {
   if (!poems.length) {
     body = `<div class="poems-empty">
       <p>${citeBook(esc(t.empty))}</p>
-      <p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank">${esc(t.emptyCta)}</a></p>
+      <p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track(lang, "amazon-poemas")}>${esc(t.emptyCta)}</a></p>
     </div>`;
   } else {
     const list = poems
@@ -393,7 +409,7 @@ function poemsSection(lang) {
       </article>`
       )
       .join("");
-    body = `<div class="reader"><nav aria-label="${esc(t.list)}"><ol class="poem-list">${list}</ol></nav><div class="poem-stage">${arts}<p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank">${esc(t.emptyCta)}</a></p></div></div>`;
+    body = `<div class="reader"><nav aria-label="${esc(t.list)}"><ol class="poem-list">${list}</ol></nav><div class="poem-stage">${arts}<p class="actions"><a class="btn" href="${site.book.amazon}" rel="noopener" target="_blank"${track(lang, "amazon-poemas")}>${esc(t.emptyCta)}</a></p></div></div>`;
   }
   return `<section class="sec poems" id="${IDS[lang].poems}" data-key="poems" aria-labelledby="h-poems">
   <h2 id="h-poems">${esc(t.title)}</h2>
@@ -436,7 +452,7 @@ function reader(lang) {
   const t = i18n[lang].reader;
   const c = i18n[lang].contact;
   const links = [
-    `<li><a href="${site.book.amazon}" rel="noopener" target="_blank">${esc(c.amazon)}</a></li>`,
+    `<li><a href="${site.book.amazon}" rel="noopener" target="_blank"${track(lang, "amazon-enlaces")}>${esc(c.amazon)}</a></li>`,
     ...site.social.map((s) => `<li><a href="${esc(s.url)}" rel="me noopener" target="_blank">${esc(s.name)}</a></li>`),
     ...(site.email ? [`<li><a href="mailto:${esc(site.email)}">${esc(c.email)}</a></li>`] : []),
   ].join("");
@@ -457,6 +473,7 @@ function footer(lang) {
   const t = i18n[lang].footer;
   return `<footer class="foot">
   <p>© ${site.book.year} ${esc(t.rights)}</p>
+  <p><a href="${PAGES[lang].base}${PRIVACY[lang].path.slice(1)}">${esc(i18n[lang].privacy.link)}</a></p>
   <p><a href="#${IDS[lang].home}">${esc(t.top)}</a></p>
   <p class="foot-credit">${esc(t.credit)}</p>
 </footer>`;
@@ -479,6 +496,64 @@ ${author(lang)}
 ${reader(lang)}
 </main>
 ${footer(lang)}
+</body>
+</html>
+`;
+}
+
+const EXTERNAL = {
+  goatcounter: "https://www.goatcounter.com/privacy",
+  github: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+  amazon: "https://www.amazon.com/gp/help/customer/display.html?nodeId=468496",
+  payhip: "https://payhip.com/privacy",
+  aepd: "https://www.aepd.es/",
+};
+
+function privacyPage(lang) {
+  const t = i18n[lang].privacy;
+  const { path, base } = PRIVACY[lang];
+  const other = lang === "es" ? "en" : "es";
+  const home = base + PAGES[lang].path.slice(1);
+  const mail = esc(site.email);
+  const fill = (text) =>
+    esc(text)
+      .replaceAll("{email}", `<a href="mailto:${mail}">${mail}</a>`)
+      .replace(/\{(\w+)\}/g, (_, k) => `<a href="${EXTERNAL[k]}" rel="noopener" target="_blank">${esc(t.links[k])}</a>`);
+  const sections = t.sections
+    .filter((s) => !s.analytics || site.goatcounter)
+    .map((s) => `<h2>${esc(s.h)}</h2>\n${s.p.map((p) => `    <p>${fill(p)}</p>`).join("\n")}`)
+    .join("\n    ");
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t.metaTitle)}</title>
+<meta name="description" content="${esc(t.metaDescription)}">
+<link rel="canonical" href="${URL_ROOT}${path}">
+<link rel="alternate" hreflang="es" href="${URL_ROOT}${PRIVACY.es.path}">
+<link rel="alternate" hreflang="en" href="${URL_ROOT}${PRIVACY.en.path}">
+<link rel="alternate" hreflang="x-default" href="${URL_ROOT}${PRIVACY.es.path}">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="${base}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="${base}assets/styles.css?v=${V.css}">${counter(base)}
+</head>
+<body class="legal">
+<header class="legal-bar">
+  <a class="mark" href="${home}">Ohmio</a>
+  <a class="lang" href="${base}${PRIVACY[other].path.slice(1)}" hreflang="${other}" lang="${other}">${esc(i18n[lang].otherLabel)}</a>
+</header>
+<main class="legal-text">
+  <h1>${esc(t.title)}</h1>
+  <p class="lead">${esc(t.lead)}</p>
+  <div class="legal-body">
+    ${sections}
+  </div>
+  <p class="legal-date">${esc(t.updated)}</p>
+  <p class="actions"><a class="btn" href="${home}">${esc(t.back)}</a></p>
+</main>
 </body>
 </html>
 `;
@@ -521,6 +596,7 @@ function sitemap() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${url("es")}
 ${url("en")}
+${["es", "en"].map((l) => `<url><loc>${URL_ROOT}${PRIVACY[l].path}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 }
@@ -531,6 +607,10 @@ async function main() {
   await cp("src", join(OUT, "assets"), { recursive: true });
   await writeFile(join(OUT, "index.html"), page("es"));
   await writeFile(join(OUT, "en", "index.html"), page("en"));
+  for (const lang of ["es", "en"]) {
+    await mkdir(join(OUT, PRIVACY[lang].path), { recursive: true });
+    await writeFile(join(OUT, PRIVACY[lang].path, "index.html"), privacyPage(lang));
+  }
   await writeFile(join(OUT, "404.html"), notFound());
   await writeFile(join(OUT, "sitemap.xml"), sitemap());
   await writeFile(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${URL_ROOT}/sitemap.xml\n`);

@@ -42,4 +42,9 @@ export default {
 
   // Correo público de contacto (opcional). Déjalo en null para no mostrarlo.
   email: "rubenlpalacio@gmail.com",
+
+  // Estadísticas sin cookies (GoatCounter, gratis). Es el código de la cuenta: "ohmio" envía
+  // las visitas a https://ohmio.goatcounter.com. Con null no se mide nada y la política de
+  // privacidad omite ese apartado.
+  goatcounter: process.env.GOATCOUNTER || null,
 };

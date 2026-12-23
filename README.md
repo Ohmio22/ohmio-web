@@ -123,6 +123,17 @@ La web se genera así:
 - El QR va por encima del grano de película (z-index 61) para que nada se superponga al código; índice, barra y velo van por encima y llevan su propio grano.
 - **El PDF del libro nunca entra en este repositorio ni en la web.** Lo entrega Payhip tras el pago; no hay descargas por JavaScript, parámetros ni redirecciones.
 
+## Privacidad y estadísticas
+
+- Política de privacidad en `/privacidad/` y `/en/privacy/` (textos en `content/i18n.mjs`, `privacy`).
+- Estadísticas sin cookies con GoatCounter: se activan poniendo el código de la cuenta en
+  `site.config.mjs` → `goatcounter`. Con `null` no se mide nada y la política omite ese apartado.
+- `src/vendor/goatcounter-count.js` es el `count.js` oficial (licencia ISC), servido desde esta web.
+- Los enlaces de compra cuentan sus clics como eventos: `compra-amazon-libro`, `compra-amazon-poemas`,
+  `compra-amazon-enlaces`, `compra-payhip-boton` y `compra-payhip-qr`, con `-es` o `-en` al final.
+  Quien escanea el QR con otro dispositivo no pasa por la web y no se cuenta.
+- Para no contar las visitas propias, abre una vez `https://ohmio.ink/#toggle-goatcounter` en cada navegador.
+
 ## Publicación (GitHub Pages, gratis)
 
 La web está en **https://ohmio.ink** (con `www.ohmio.ink` redirigido allí),

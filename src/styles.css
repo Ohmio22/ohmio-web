@@ -1714,3 +1714,52 @@ cite {
     clip-path: none;
   }
 }
+
+/* ---------- Política de privacidad: página de lectura, sin escena ---------- */
+
+.legal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem var(--gutter);
+}
+.legal-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.legal-bar .lang {
+  font-family: var(--nav);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ceniza);
+}
+.legal-text {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) var(--sec-y);
+}
+.legal-text h1 {
+  font-size: var(--fs-h2);
+  margin-bottom: 1.2rem;
+}
+.legal-body {
+  margin-top: 3rem;
+}
+.legal-body h2 {
+  font-size: 1.5rem;
+  margin: 2.4rem 0 0.6rem;
+}
+.legal-body p + p {
+  margin-top: 1em;
+}
+.legal-body a {
+  overflow-wrap: anywhere;
+}
+.legal-date {
+  margin-top: 3rem;
+  font-size: var(--fs-small);
+  color: var(--ceniza);
+}
