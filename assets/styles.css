@@ -1258,7 +1258,20 @@ cite {
   margin-bottom: 1.2em;
 }
 .poem-lang {
-  margin-top: 1rem;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  padding: 0;
+  font: italic 500 1.15rem var(--verso);
+  color: var(--ceniza);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--oro);
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+}
+.poem-lang:hover {
+  color: var(--marfil);
 }
 
 /* ---------- 2027 ---------- */
