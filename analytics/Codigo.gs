@@ -104,7 +104,8 @@ function onOpen() {
 }
 
 function actualizar() {
-  const filas = hoja(REGISTRO).getDataRange().getValues().slice(1);
+  // Valores tal como se ven: la hoja convierte la fecha en un objeto Date, que no se puede comparar como texto.
+  const filas = hoja(REGISTRO).getDataRange().getDisplayValues().slice(1);
   const h = hoja(RESUMEN);
   const tabla = resumen(filas, new Date());
   h.clear();
