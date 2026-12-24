@@ -163,6 +163,7 @@ export default {
       rights: "Rubén López Palacio. Todos los derechos reservados.",
       credit: "Graznidos: National Park Service",
       top: "Volver al inicio",
+      visits: { title: "Quienes han pasado por aquí", one: "visita", many: "visitas", today: "Hoy: {n}", places: "Visitas por país", since: "Desde el 24 de diciembre de 2026. País aproximado." },
     },
     privacy: {
       link: "Privacidad",
@@ -176,7 +177,7 @@ export default {
         { h: "Quién es el responsable", p: ["Rubén López Palacio (Ohmio), autor de esta web. Para cualquier duda sobre privacidad, escribe a {email}."] },
         { h: "Estadísticas de visitas", analytics: true, p: [
           "Para saber cuánta gente visita la web hago un recuento propio, sin cookies. Por cada visita se anotan la fecha y la hora, la página de entrada, la web desde la que llegas, la zona horaria (para saber el país aproximado), el idioma y si usas móvil u ordenador. También se cuentan los clics en los enlaces de compra de Amazon y Payhip.",
-          "Esos datos se guardan en una hoja de cálculo privada de Google. No incluyen tu dirección IP, tu nombre ni ningún identificador, así que no puedo saber quién eres ni reconocerte si vuelves. Google recibe tu dirección IP al transmitirse el recuento, como en cualquier conexión a internet, y la trata según su {google}.",
+          "Esos datos se guardan en una hoja de cálculo privada de Google. No incluyen tu dirección IP, tu nombre ni ningún identificador, así que no puedo saber quién eres ni reconocerte si vuelves. Al pie de la web se muestra solo el total de visitas, las de hoy y las de cada país. Google recibe tu dirección IP al enviarse o consultarse el recuento, como en cualquier conexión a internet, y la trata según su {google}.",
           "La base legal es el interés legítimo en saber si la web se visita y si los enlaces de compra se usan.",
         ] },
         { h: "Lo que se guarda en tu navegador", p: ["Si cambias el sonido o el volumen, tu navegador recuerda esa preferencia (almacenamiento local). No sale de tu dispositivo y puedes borrarla desde los ajustes del navegador."] },
@@ -358,6 +359,7 @@ export default {
       rights: "Rubén López Palacio. All rights reserved.",
       credit: "Raven calls: National Park Service",
       top: "Back to top",
+      visits: { title: "Those who have passed through", one: "visit", many: "visits", today: "Today: {n}", places: "Visits by country", since: "Since 24 December 2026. Country is approximate." },
     },
     privacy: {
       link: "Privacy",
@@ -371,7 +373,7 @@ export default {
         { h: "Who is responsible", p: ["Rubén López Palacio (Ohmio), the author of this website. For any privacy question, write to {email}."] },
         { h: "Visitor statistics", analytics: true, p: [
           "To know how many people visit the website I keep my own count, without cookies. Each visit records the date and time, the page you arrive on, the site you came from, your time zone (to estimate the country), your language and whether you use a phone or a computer. Clicks on the Amazon and Payhip purchase links are counted too.",
-          "That data is kept in a private Google spreadsheet. It doesn’t include your IP address, your name or any identifier, so I can’t tell who you are or recognise you if you come back. Google receives your IP address when the count is sent, as with any internet connection, and handles it under its {google}.",
+          "That data is kept in a private Google spreadsheet. It doesn’t include your IP address, your name or any identifier, so I can’t tell who you are or recognise you if you come back. The foot of the website shows only the total number of visits, today’s visits and the visits from each country. Google receives your IP address when the count is sent or read, as with any internet connection, and handles it under its {google}.",
           "The legal basis is the legitimate interest in knowing whether the website is visited and the purchase links are used.",
         ] },
         { h: "What is stored in your browser", p: ["If you change the sound or the volume, your browser remembers that preference (local storage). It never leaves your device, and you can delete it in your browser settings."] },

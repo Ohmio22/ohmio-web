@@ -26,6 +26,13 @@ const PAISES = {
   "Asia/Singapore": "Singapur", "Asia/Tokyo": "Japón", "Asia/Hong_Kong": "Hong Kong", "Asia/Calcutta": "India", "Asia/Kolkata": "India", "Australia/Sydney": "Australia", "Australia/Melbourne": "Australia",
 };
 
+// Códigos para el contador público de la web, que escribe cada país en el idioma de la página.
+const CODIGOS = {
+  "Filipinas": "PH", "España": "ES", "México": "MX", "Colombia": "CO", "Perú": "PE", "Chile": "CL", "Venezuela": "VE", "Ecuador": "EC", "Bolivia": "BO", "Uruguay": "UY", "Paraguay": "PY", "Panamá": "PA", "Costa Rica": "CR", "Guatemala": "GT", "El Salvador": "SV", "Honduras": "HN", "Nicaragua": "NI", "República Dominicana": "DO", "Cuba": "CU", "Puerto Rico": "PR", "Argentina": "AR", "Estados Unidos": "US", "Canadá": "CA", "Brasil": "BR",
+  "Reino Unido": "GB", "Irlanda": "IE", "Francia": "FR", "Alemania": "DE", "Italia": "IT", "Portugal": "PT", "Países Bajos": "NL", "Bélgica": "BE", "Suiza": "CH", "Austria": "AT", "Polonia": "PL", "Chequia": "CZ", "Suecia": "SE", "Noruega": "NO", "Dinamarca": "DK", "Finlandia": "FI",
+  "Singapur": "SG", "Japón": "JP", "Hong Kong": "HK", "India": "IN", "Australia": "AU",
+};
+
 function doPost(e) {
   try {
     guardar(JSON.parse(e.postData.contents.slice(0, 1000)));
@@ -35,8 +42,30 @@ function doPost(e) {
   return ContentService.createTextOutput("ok");
 }
 
+// Contador público: solo totales. Nada más de la hoja sale de aquí. Se recalcula cada cinco minutos.
 function doGet() {
-  return ContentService.createTextOutput("ok");
+  const cache = CacheService.getScriptCache();
+  let json = cache.get("contador");
+  if (!json) {
+    const hoy = Utilities.formatDate(new Date(), ZONA, "yyyy-MM-dd");
+    json = JSON.stringify(contador(hoja(REGISTRO).getDataRange().getDisplayValues().slice(1), hoy));
+    cache.put("contador", json, 300);
+  }
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+function contador(filas, hoy) {
+  const visitas = filas.filter((f) => f[2] === "Visita");
+  const porPais = {};
+  visitas.forEach((f) => {
+    const c = Object.prototype.hasOwnProperty.call(CODIGOS, f[6]) ? CODIGOS[f[6]] : "";
+    if (c) porPais[c] = (porPais[c] || 0) + 1;
+  });
+  return {
+    total: visitas.length,
+    hoy: visitas.filter((f) => f[0] === hoy).length,
+    paises: Object.entries(porPais).sort((a, b) => b[1] - a[1]),
+  };
 }
 
 function guardar(d) {

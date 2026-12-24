@@ -1763,3 +1763,53 @@ cite {
   font-size: var(--fs-small);
   color: var(--ceniza);
 }
+
+/* ---------- Contador de visitas, justo antes del pie ---------- */
+
+.visits:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  padding: clamp(2.6rem, 6vw, 4rem) var(--gutter);
+  border-top: 1px solid var(--linea);
+  text-align: center;
+}
+.visits .label {
+  margin: 0;
+  font-weight: 400;
+}
+.visits-total {
+  font-family: var(--verso);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  line-height: 1.1;
+}
+.visits-n {
+  font-family: var(--head);
+  font-style: normal;
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  margin-right: 0.15em;
+}
+.visits-today {
+  color: var(--ceniza);
+}
+.visits-places {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 1.6rem;
+  max-width: 44rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.visits-places b {
+  margin-left: 0.25em;
+  font-weight: 500;
+  color: var(--oro);
+}
+.visits-since {
+  font-size: 0.8rem;
+  color: var(--ceniza);
+}
