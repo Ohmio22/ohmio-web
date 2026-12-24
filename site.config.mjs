@@ -46,5 +46,5 @@ export default {
   // Estadísticas sin cookies: dirección /exec de la aplicación web de Google que guarda visitas y clics
   // en una hoja privada (código en analytics/Codigo.gs). Con null no se mide nada y la política de
   // privacidad omite ese apartado.
-  stats: process.env.STATS_URL || null,
+  stats: process.env.STATS_URL || "https://script.google.com/macros/s/AKfycbyxIFJ4J22cVyPcgfuLEOb_5xJU0Jkx8W5XeZWRn24VYH9BeEs2FHQO3eEyUHoXu-aO/exec",
 };

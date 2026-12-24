@@ -169,7 +169,7 @@ export default {
       metaTitle: "Política de privacidad | Ohmio",
       metaDescription: "Qué datos trata la web oficial de Ohmio y cuáles no: sin cookies, sin publicidad y sin formularios.",
       title: "Política de privacidad",
-      updated: "Última actualización: 23 de diciembre de 2026",
+      updated: "Última actualización: 24 de diciembre de 2026",
       lead: "Esta web no usa cookies, no muestra publicidad y no te sigue por internet.",
       back: "Volver a la web",
       sections: [
@@ -364,7 +364,7 @@ export default {
       metaTitle: "Privacy policy | Ohmio",
       metaDescription: "What data the official Ohmio website handles and what it doesn’t: no cookies, no advertising and no forms.",
       title: "Privacy policy",
-      updated: "Last updated: 23 December 2026",
+      updated: "Last updated: 24 December 2026",
       lead: "This website uses no cookies, shows no advertising and doesn’t follow you around the internet.",
       back: "Back to the website",
       sections: [
