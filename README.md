@@ -129,8 +129,6 @@ La web se genera así:
 - Estadísticas propias sin cookies: `src/stats.js` envía cada visita y cada clic de compra a una
   aplicación web de Google Apps Script (`analytics/Codigo.gs`), que los anota en una hoja de cálculo
   privada de Rubén. La hoja «Resumen» se rehace al abrirla.
-- Contador visible antes del pie (`src/contador.js`): pide a esa misma aplicación (`doGet`) solo el total
-  de visitas, las de hoy y las de cada país. Se recalcula cada cinco minutos; si no responde, no aparece.
 - Se activan con `site.config.mjs` → `stats` (la dirección `/exec`). Con `null` no se mide nada y la
   política omite ese apartado.
 - Si cambias `Codigo.gs`, pégalo en la hoja (Extensiones → Apps Script) y publica una **versión nueva**

@@ -468,18 +468,7 @@ function reader(lang) {
 
 function footer(lang) {
   const t = i18n[lang].footer;
-  const visits = site.stats && !PREVIEW
-    ? `<section class="visits" data-url="${esc(site.stats)}" aria-labelledby="h-visits" hidden>
-    <h2 id="h-visits" class="label">${esc(t.visits.title)}</h2>
-    <p class="visits-total"><span class="visits-n"></span> <span class="visits-unit" data-one="${esc(t.visits.one)}" data-many="${esc(t.visits.many)}"></span></p>
-    <p class="visits-today" data-text="${esc(t.visits.today)}"></p>
-    <ul class="visits-places" aria-label="${esc(t.visits.places)}"></ul>
-    <p class="visits-since">${esc(t.visits.since)}</p>
-  </section>
-  <script defer src="${PAGES[lang].base}assets/contador.js?v=${ver("src/contador.js")}"></script>
-`
-    : "";
-  return `${visits}<footer class="foot">
+  return `<footer class="foot">
   <p>© ${site.book.year} ${esc(t.rights)}</p>
   <p><a href="${PAGES[lang].base}${PRIVACY[lang].path.slice(1)}">${esc(i18n[lang].privacy.link)}</a></p>
   <p><a href="#${IDS[lang].home}">${esc(t.top)}</a></p>
